@@ -37,7 +37,7 @@ Prévias e builds locais padrão usam `noindex` e omitem o sitemap. A página 40
 
 A imagem do hero foi criada com ImageGen e mostra o detalhe de um disco de vinil com luz âmbar, rótulo vermelho e fundo verde-petróleo. As versões responsivas estão em `assets/identidade/vinil-poster*.webp`.
 
-Os dois logotipos, as duas capas e as duas imagens editoriais foram recriados com o ImageGen a partir dos três painéis fornecidos e exportados em WebP nas pastas `assets/artists/people-in-pictures/` e `assets/artists/east-of-monday/`. As imagens editoriais ilustram a direção visual de cada projeto.
+Os dois logotipos, as duas capas e as duas imagens editoriais foram recriados com o ImageGen a partir dos três painéis fornecidos e exportados em WebP nas pastas `assets/artists/people-in-pictures/` e `assets/artists/east-of-monday/`. As imagens editoriais ilustram a direção visual de cada projeto. As fotos complementares mostram pranchas na costa, um amplificador de guitarra e uma coleção de discos. A textura em `assets/identidade/papel-de-impressao.webp` remete ao papel das capas impressas.
 
 <details>
 <summary>Prompts usados no ImageGen</summary>
@@ -69,5 +69,21 @@ Os dois logotipos, as duas capas e as duas imagens editoriais foram recriados co
 - **Imagem editorial de East of Monday**
 
   Create a new landscape 3:2 editorial image for East of Monday, matching the supplied analog indie-rock identity imagery, especially the “Under My Skin” artwork and the platform banner. Photorealistic 35mm roadside motel facade at blue hour, angular low camera framing, a real physical illuminated orange-red neon sign reading “MOTEL” with no other text, rough asphalt or dark wall at left, deep petroleum blue sky and warm brick and mustard glow at right. Faded slightly grainy record-sleeve printing, tactile real surfaces, energetic diagonal composition, restrained authentic American roadside scene. No floating lettering, music titles, band names, logos, graphic striping, and no people. Full-bleed single image without borders.
+
+- **Foto de People in Pictures** (`assets/artists/people-in-pictures/pranchas-na-costa.webp`)
+
+  Use case photorealistic-natural, wide landscape 3:2. An understated analog editorial still for the fictional indie band People in Pictures and its album Pacific Days. Close side view of two unbranded, worn cream and burnt-orange longboards with their fins visible resting against the rear of a vintage station wagon above a Californian beach. A glimpse of teal Pacific surf beyond, airy warm sunlight at the end of the day, wild dry grasses and the faded lacquer of the car. Strong horizontal visual order, bold simple color patches. Underexposed 35mm print from a 1970s road trip, true warm highlights, tactile restrained grain. Palette #20383D, #687F80, #DEB98D, #B65A30, #903F29. Frame the objects and the coast. No people, lettering, readable license plates, logos, graphic treatments or watermarks.
+
+- **Foto de East of Monday** (`assets/artists/east-of-monday/amplificador.webp`)
+
+  Use case photorealistic-natural, wide landscape 3:2. Independent alternative rock music editorial for East of Monday. A tightly framed physical analog guitar amplifier on a scuffed dark wood rehearsal room floor, a coiled guitar cable in the foreground and the edge of a parked electric guitar behind it. Slanted hard reddish light from left and details of the woven speaker cloth. A small natural glint on amplifier knobs. Look like a candid 35mm photograph printed in an indie rock fanzine, bold petroleum shadows and rust red with warm mustard accents. Palette #0F3B41, #EBD9B6, #A53224, #BC8329, #20201E. Real material, confident asymmetric diagonal framing, no people, hands, words, instrument brands, logos, fake glow, or watermarks.
+
+- **Foto do selo** (`assets/identidade/capas-de-vinil.webp`)
+
+  Use case photorealistic-natural, horizontal 3:2 independent record label editorial photograph. Inside a modest mid-century record archive, close-up of unprinted paper record sleeves and worn cardboard jackets stacked upright with one black vinyl edge peeking out. Warm diagonal window light touching the paper and amber highlights on the grooves, deep green-black shadows. A sheer foreground corner of a faded brick red sleeve frames the image. Full bleed, analog film, tactile paper fibers, realistic and understated. Palette petroleum green, rust, honey, charcoal and cream. No people or hands, text, stickers, logos, identifiable album covers or watermark. Art direction like a contemporary independent music zine with material texture and quiet confidence.
+
+- **Textura de impressão** (`assets/identidade/papel-de-impressao.webp`)
+
+  Square 1:1 macro texture of an OLD UNPRINTED warm cream paper record sleeve, evenly lit perfectly flat scanned material full bleed with absolutely no objects or edges. Photoreal paper fibers, finely scattered warm flecks and random tactile grain, subtle diffuse accumulations of imperfect pulp, some tiny dark ink specks and shallow pinpricks distributed evenly with no large dark patches. Base reasonably neutral warm ivory so that it can be used at low opacity on a screen. Visual energy should look like a refined boutique vintage record jacket, not wrinkled parchment. No folds, imprinted graphics, borders, lettering, frames, shadows, blotchy sepia, uniform visible grid, or watermark. Keep it safe as a repeating CSS texture image.
 
 </details>

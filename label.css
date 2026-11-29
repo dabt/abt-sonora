@@ -17,10 +17,16 @@
   --label-gutter: clamp(1.25rem, 5.2vw, 5.75rem);
   --label-space: clamp(3.5rem, 7vw, 7.5rem);
   --label-serif: Fraunces, Georgia, serif;
+  --paper-stock: url('/assets/identidade/papel-de-impressao.webp');
   color-scheme: light;
   color: var(--label-ink);
-  background: var(--film-grain), var(--label-paper);
-  background-blend-mode: soft-light;
+  background-color: var(--label-paper);
+}
+
+.label-site, .artist-entry, .release-home, .label-philosophy, .about-feature {
+  background-image: var(--paper-stock), var(--film-grain);
+  background-size: 22rem 22rem, 10rem 10rem;
+  background-blend-mode: multiply, soft-light;
 }
 
 .label-site .shell { width: min(100% - 2 * var(--label-gutter), 86rem); }
@@ -169,6 +175,15 @@
   padding-top: clamp(.95rem, 2.3vw, 1.65rem);
 }
 
+.label-photo {
+  min-width: 0;
+  border: 1px solid #b09673;
+  padding: clamp(.28rem, .7vw, .55rem);
+  background: var(--paper-stock) center / 18rem 18rem #f0d9b2;
+  background-blend-mode: multiply;
+}
+.label-photo img { width: 100%; }
+
 .people {
   --artist-ink: #20383d;
   --artist-paper: #f6e3bc;
@@ -195,8 +210,7 @@
   grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr);
   isolation: isolate;
   color: var(--artist-paper);
-  background: var(--film-grain), var(--artist-ink);
-  background-blend-mode: soft-light;
+  background-color: var(--artist-ink);
 }
 
 .artist-entry.people { border-bottom: .45rem solid #ad552e; }
@@ -223,6 +237,13 @@
   border-block: 1px solid currentColor;
   text-decoration: none;
 }
+.artist-detail-photo {
+  width: min(100%, 23rem);
+  margin-bottom: clamp(1.1rem, 2vw, 1.85rem);
+  rotate: -1.5deg;
+}
+.artist-detail-photo img { aspect-ratio: 1.85; object-fit: cover; }
+.artist-entry.east .artist-detail-photo { rotate: 1.5deg; }
 
 .artist-visual { position: relative; display: grid; align-items: end; isolation: isolate; min-width: 0; }
 .artist-visual > * { grid-area: 1 / 1; }
@@ -250,8 +271,7 @@
   --label-rule: #ad8474;
   overflow: clip;
   color: #fff0d4;
-  background: var(--film-grain), #742e22;
-  background-blend-mode: soft-light;
+  background-color: #742e22;
 }
 .release-home .label-section-head h2 { font-size: clamp(2.8rem, 6.5vw, 5.8rem); }
 .release-index {
@@ -332,8 +352,7 @@
   isolation: isolate;
   overflow: clip;
   padding-block: var(--label-space);
-  background: var(--film-grain), #19383d;
-  background-blend-mode: soft-light;
+  background-color: #19383d;
   color: #fff0d4;
 }
 .label-philosophy::after {
@@ -349,14 +368,17 @@
   --label-focus: #ffd6b2;
   --label-link-hover: #ffd6b2;
   display: grid;
-  grid-template-columns: minmax(0, .7fr) minmax(0, 2.6fr);
-  gap: 1.25rem 2rem;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 5vw, 5rem);
 }
-.philosophy-inner .label-kicker { padding-top: .45rem; color: #ffd5ae; }
+.philosophy-inner .label-kicker { margin-bottom: 1rem; color: #ffd5ae; }
 .label-philosophy h2 { font-size: clamp(2.4rem, 5.8vw, 5.7rem); }
 .label-philosophy h2 em { color: #ffd09f; }
 .label-philosophy p:not(.label-kicker) { margin-top: 1.25rem; font-size: 1.12rem; }
 .label-philosophy .label-link { margin-top: .7rem; }
+.philosophy-photo { margin-inline: .25rem; rotate: 2deg; }
+.philosophy-photo img { aspect-ratio: 1.25; object-fit: cover; }
 
 .label-inner { padding-block: clamp(3.3rem, 7vw, 7rem); }
 .label-page-head {
@@ -378,6 +400,12 @@
   border-top: 1px solid var(--label-rule);
 }
 .release-detail + .release-detail { margin-top: 1rem; }
+.release-artwork { min-width: 0; }
+.release-detail-photo {
+  width: min(94%, 30rem);
+  margin-top: clamp(1rem, 2vw, 2rem);
+  margin-left: auto;
+}
 .release-detail-copy { padding-top: clamp(.25rem, 2.25vw, 2.1rem); }
 .release-detail h2, .release-detail h3 { margin-top: .35rem; font-size: clamp(2.2rem, 6vw, 5.7rem); line-height: .98; }
 .release-detail-copy > p:not(.label-kicker):not(.release-credit) { margin-top: .7rem; }
@@ -441,8 +469,7 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   padding: clamp(1.2rem, 4vw, 4rem);
   border-left: .5rem solid #c26b42;
-  background: var(--film-grain), #84331f;
-  background-blend-mode: soft-light;
+  background-color: #84331f;
   color: #fff0d4;
 }
 .about-feature .label-page-head { margin: 0; padding: 0; border: 0; }
@@ -455,6 +482,8 @@
   gap: clamp(1.5rem, 4vw, 4rem);
   padding-block: clamp(2.75rem, 6vw, 6rem);
 }
+.about-archive { margin-top: clamp(1.2rem, 3vw, 2.4rem); }
+.about-archive img { aspect-ratio: 1.7; object-fit: cover; }
 .label-principles dl > div { padding-block: 1.05rem; border-top: 1px solid var(--label-rule); }
 .label-principles dt { font-family: var(--heading); font-size: clamp(1.25rem, 2.2vw, 1.85rem); font-weight: 720; line-height: 1.1; }
 .label-principles dd { margin-top: .45rem; color: var(--label-muted); }
@@ -502,11 +531,14 @@
   .label-hero-image img { object-position: 64% center; }
   .artist-visual .artist-wordmark { width: clamp(9rem, 43vw, 19rem); }
   .artist-entry.east .artist-wordmark { width: clamp(8rem, 34vw, 15rem); }
+  .artist-detail-photo { width: min(82%, 23rem); }
+  .philosophy-photo { width: min(calc(100% - .5rem), 33rem); }
   .artist-hero::after {
     background: linear-gradient(90deg, #112021b3, #11202157),
       linear-gradient(0deg, #112021e3, transparent 84%);
   }
   .release-detail .release-cover { max-width: 35rem; }
+  .release-artwork { width: min(100%, 35rem); }
 }
 
 @media (max-width: 560px) {
