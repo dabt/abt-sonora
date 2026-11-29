@@ -83,26 +83,31 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.doesNotMatch(html, /<!--(?:label-player|label-mini|listen:)/);
 });
 
-test('áudio disponível chega à vitrola existente na ordem do EP e habilita o link do lançamento', async t => {
+test('áudio disponível chega à vitrola na ordem dos lançamentos e habilita os links de escuta', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'sonora-listening-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const base = pathToFileURL(directory + '/');
-  const audio = new URL('assets/artists/east-of-monday/audio/', base);
-  await mkdir(audio, { recursive: true });
-  for (const file of ['under-my-skin.mp3', 'under-my-skin.m4a', 'nothing-left-to-lose.mp3', 'nothing-left-to-lose.m4a', 'good-for-nothing.mp3']) {
-    await writeFile(new URL(file, audio), '');
+  const recordings = {
+    'people-in-pictures': ['somewhere-in-the-sun.mp3', 'somewhere-in-the-sun.m4a', 'salt-in-the-air.mp3', 'salt-in-the-air.m4a'],
+    'east-of-monday': ['under-my-skin.mp3', 'under-my-skin.m4a', 'nothing-left-to-lose.mp3', 'nothing-left-to-lose.m4a', 'good-for-nothing.mp3'],
+  };
+  for (const [artist, files] of Object.entries(recordings)) {
+    const audio = new URL(`assets/artists/${artist}/audio/`, base);
+    await mkdir(audio, { recursive: true });
+    for (const file of files) await writeFile(new URL(file, audio), '');
   }
   const tracks = await loadListening(base);
-  assert.deepEqual(tracks.map(track => track.title), ['Nothing Left to Lose', 'Under My Skin']);
+  assert.deepEqual(tracks.map(track => track.title), ['Salt in the Air', 'Somewhere in the Sun', 'Nothing Left to Lose', 'Under My Skin']);
+  assert.equal(tracks[0].cover, '/assets/artists/people-in-pictures/pacific-days.webp');
 
   const source = await readFile(new URL('index.html', root), 'utf8');
   const html = await renderLabel(source, tracks);
   assert.match(html, /data-record-player/);
   assert.match(html, /data-record-mini/);
   assert.match(html, /<audio controls preload="none"/);
-  assert.match(html, /nothing-left-to-lose\.m4a" type="audio\/mp4"/);
-  assert.equal((html.match(/data-record-track=/g) || []).length, 2);
-  assert.equal((html.match(/Ouvir na Abt Sonora/g) || []).length, 1);
+  assert.match(html, /salt-in-the-air\.m4a" type="audio\/mp4"/);
+  assert.equal((html.match(/data-record-track=/g) || []).length, 4);
+  assert.equal((html.match(/Ouvir na Abt Sonora/g) || []).length, 2);
   assert.doesNotMatch(html, /\{\{|escutas\/|listen-empty/);
 });
 

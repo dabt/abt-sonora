@@ -25,7 +25,7 @@ A prévia local abre em http://127.0.0.1:4322/. O build estático sai em `dist/`
 
 ## Áudio do catálogo
 
-A seção Ouvir apresenta um aviso enquanto nenhuma faixa tem os arquivos de reprodução. Para incorporar uma faixa autorizada ao EP de East of Monday, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par em `assets/artists/east-of-monday/audio/`. Por exemplo, `nothing-left-to-lose.mp3` e `nothing-left-to-lose.m4a`. As faixas são selecionadas na ordem do EP e o player carrega áudio sob demanda. Confirme a lista de faixas de Pacific Days antes de adicioná-las a `scripts/label.mjs`.
+A seção Ouvir apresenta um aviso enquanto nenhuma faixa tem os arquivos de reprodução. Para incorporar uma faixa autorizada, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par na pasta `audio/` do artista. Por exemplo, `pacific-days.mp3` e `pacific-days.m4a` em `assets/artists/people-in-pictures/audio/`. As listas em `scripts/label.mjs` definem a ordem das faixas no site e na vitrola, que carrega áudio sob demanda.
 
 ## SEO
 

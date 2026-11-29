@@ -11,6 +11,41 @@ export const pages = [
   { file: '404.html' },
 ];
 
+const releases = [
+  {
+    artist: 'People in Pictures',
+    artistSlug: 'people-in-pictures',
+    releaseSlug: 'pacific-days',
+    tracklistLabel: 'Faixas do álbum Pacific Days',
+    description: 'Do álbum de estreia Pacific Days, de People in Pictures.',
+    titles: [
+      'Pacific Days',
+      'Salt in the Air',
+      'Malibu Morning',
+      'Highway One',
+      'Endless Summer',
+      'West Coast State of Mind',
+      'Golden Coast',
+      'When the Sun Goes Down',
+      'Somewhere in the Sun',
+    ],
+  },
+  {
+    artist: 'East of Monday',
+    artistSlug: 'east-of-monday',
+    releaseSlug: 'east-of-monday',
+    tracklistLabel: 'Faixas do EP East of Monday',
+    description: 'Do EP de estreia de East of Monday.',
+    titles: [
+      'Nothing Left to Lose',
+      'Under My Skin',
+      'Somewhere We Belong',
+      'Still Got the Night',
+      'Good for Nothing',
+    ],
+  },
+];
+
 export async function fileExists(path, base = root) {
   return (await stat(new URL(path.slice(1), base)).catch(error => {
     if (error.code === 'ENOENT') return null;
@@ -20,36 +55,28 @@ export async function fileExists(path, base = root) {
 
 export async function loadListening(base = root) {
   const tracks = [];
-  // Track titles match the approved running order. Add the Pacific Days tracklist here when confirmed.
-  const eastOfMonday = [
-    'Nothing Left to Lose',
-    'Under My Skin',
-    'Somewhere We Belong',
-    'Still Got the Night',
-    'Good for Nothing',
-  ];
-  const cover = '/assets/artists/east-of-monday/east-of-monday.webp';
-  for (const title of eastOfMonday) {
-    const slug = title.toLowerCase().replaceAll(' ', '-');
-    const path = `/assets/artists/east-of-monday/audio/${slug}`;
-    const mp3 = `${path}.mp3`;
-    const aac = `${path}.m4a`;
-    if (!await fileExists(mp3, base) || !await fileExists(aac, base)) continue;
-    tracks.push({
-      id: `east-of-monday-${slug}`,
-      artist: 'East of Monday',
-      artistSlug: 'east-of-monday',
-      title,
-      description: 'Do EP de estreia de East of Monday.',
-      cover,
-      mp3,
-      aac,
-    });
+  for (const { artist, artistSlug, releaseSlug, description, titles } of releases) {
+    const directory = `/assets/artists/${artistSlug}`;
+    const cover = `${directory}/${releaseSlug}.webp`;
+    for (const title of titles) {
+      const slug = title.toLowerCase().replaceAll(' ', '-');
+      const mp3 = `${directory}/audio/${slug}.mp3`;
+      const aac = `${directory}/audio/${slug}.m4a`;
+      if (!await fileExists(mp3, base) || !await fileExists(aac, base)) continue;
+      tracks.push({ id: `${artistSlug}-${slug}`, artist, artistSlug, title, description, cover, mp3, aac });
+    }
   }
   return tracks;
 }
 
 export async function renderLabel(html, tracks, base = root) {
+  html = html.replace(/^([ \t]*)<!--tracklist:([a-z-]+)-->$/gm, (_, indent, slug) => {
+    const release = releases.find(item => item.releaseSlug === slug);
+    if (!release) throw new Error(`Lançamento desconhecido na lista de faixas: ${slug}`);
+    const items = release.titles.map(title => `${indent}  <li>${escapeHtml(title)}</li>`).join('\n');
+    return `${indent}<ol class="tracklist" aria-label="${escapeHtml(release.tracklistLabel)}">\n${items}\n${indent}</ol>`;
+  });
+
   html = html.replace(/^[ \t]*<!--listen:([a-z-]+)-->\n/gm, (line, artist) => {
     if (!tracks.some(track => track.artistSlug === artist)) return '';
     return line.replace(/<!--.*-->/, '<a class="label-link" href="/#vitrola">Ouvir na Abt Sonora</a>');
