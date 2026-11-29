@@ -83,3 +83,10 @@ Fontes oficiais consultadas
 ### K7 do caderno de escuta
 
 Fotografia conceitual gerada com image_gen e fundo transparente, em duas resoluções WebP. Etiqueta abt sonora e faixas nas cores do site. Os miolos dos carretéis são recortes circulares da própria fotografia em CSS. A rotação só ocorre durante a reprodução, pausa preserva o ângulo e movimento reduzido desativa a animação. Prompt, origem e arquivos em docs/imagem-k7.json.
+
+
+### Botões secundários e descritor da marca
+
+Links de apoio passam a ter fundo aqua, borda escura, pequeno disco e sombra de impressão. Hover e foco mudam para laranja com deslocamento e leve rotação; clique comprime o relevo. Movimento reduzido mantém a mudança de cor sem deslocamento. Subtítulos usam Caprasimo e traços coloridos.
+
+O descritor estúdio independente / música, som e imagem fica imediatamente ao lado da logo, dentro do mesmo grupo, também no celular. A navegação se reorganiza nas telas estreitas para preservar a leitura.
