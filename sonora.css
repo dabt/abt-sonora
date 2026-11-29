@@ -135,9 +135,33 @@ button.outline-button:disabled { cursor: default; opacity: .65; }
 .brand { position: relative; display: block; flex: 0 1 auto; width: clamp(13rem, 21.35vw, 22.4rem); }
 .brand img { display: block; width: 100%; }
 [data-logo] { position: relative; }
-[data-logo] canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
-[data-logo].is-rendering canvas { visibility: visible; }
-[data-logo].is-rendering img { visibility: hidden; }
+
+@supports (mask-image: url('')) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-logo='footer'] {
+      --logo-shine-mask: url('/assets/identidade/assinatura-principal.webp');
+      --logo-shine-clip: inset(0 0 37% 0);
+      --logo-shine-end: -7%;
+    }
+    [data-logo].is-shining::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      /* The original image stays visible. The overlay ends before the lettering. */
+      clip-path: var(--logo-shine-clip, inset(0 69% 0 0));
+      mask: var(--logo-shine-mask, url('/assets/identidade/assinatura-horizontal.webp')) center / 100% 100% no-repeat;
+      background: linear-gradient(105deg, transparent 44%, rgb(255 220 153 / .58) 50%, transparent 56%) 110% 0 / 200% 100% no-repeat;
+      animation: logo-shine 1.85s linear both;
+    }
+    @keyframes logo-shine {
+      0%, 100% { opacity: 0; }
+      20%, 75% { opacity: 1; }
+      to { background-position: var(--logo-shine-end, 62%) 0; }
+    }
+  }
+}
+
 .header nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 3rem); }
 .header nav > a:not(.header-listen) { position: relative; flex: none; padding-block: .65rem; font-size: .98rem; white-space: nowrap; }
 .header nav > a:not(.header-listen)::after { content: ''; position: absolute; inset: auto 0 .08rem; height: 2px; background: var(--warm-spectrum); opacity: 0; transform: scaleX(.4); transform-origin: left; transition: opacity .25s, transform .25s var(--ease); }

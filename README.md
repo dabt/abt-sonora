@@ -25,7 +25,7 @@ A prévia de desenvolvimento abre em http://127.0.0.1:4322/. O build estático s
 - `scripts/catalogue.mjs`: valida dados, renderiza obras e prepara metadados. Compartilhado entre desenvolvimento e build.
 - `assets/catalogo.json`: fonte local do catálogo, inicialmente vazia.
 - `site.js`: menu responsivo, navegação pelas coleções, filtros e coordenação da reprodução.
-- `logo.js`: iluminação e ondulação do símbolo em WebGL, com a assinatura estática disponível quando o efeito está desativado.
+- `logo.js`: aciona o brilho do símbolo no cabeçalho e no rodapé por meio de uma camada CSS sobre a assinatura original.
 - `estudos.js`: estudo demonstrativo de 12 segundos, em três arranjos sincronizados, iniciado somente após clique.
 - `player.js` e `player.css`: controles das prévias, fila da vitrola, pausa compacta e espectro radial alimentado por Web Audio.
 - `sonora.css`: paleta, tipografia, layout responsivo e transições.
@@ -82,4 +82,4 @@ A sessão de escuta da home e a página de playlists apresentam quatro esboços 
 
 Cada prévia oferece AAC em cerca de 240 KiB e preserva o MP3 como alternativa. O áudio é carregado sob demanda. Na home, a pausa compacta aparece durante a reprodução quando o controle principal sai da tela.
 
-A reprodução começa por ação do visitante. Iniciar outra mídia pausa a anterior. O espectro radial analisa a faixa durante a reprodução e pausa suas atualizações quando sai da área visível. O WebGL anima a onda da assinatura por intervalos breves, com a imagem original disponível durante a leitura e em navegadores sem WebGL. A preferência por movimento reduzido desativa esses efeitos e as transições decorativas.
+A reprodução começa por ação do visitante. Iniciar outra mídia pausa a anterior. O espectro radial analisa a faixa durante a reprodução e pausa suas atualizações quando sai da área visível. Um brilho breve passa pelo símbolo da assinatura, mantendo a imagem original visível. A preferência por movimento reduzido desativa esses efeitos e as transições decorativas.
