@@ -1,60 +1,70 @@
-import { cp, mkdir, rm, readFile, writeFile, stat } from 'node:fs/promises';
-import { loadCatalogue, published, renderCatalogue, renderProject, escapeHtml } from './catalogue.mjs';
+import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
+import { escapeHtml } from './catalogue.mjs';
+import { fileExists, loadListening, pages, renderLabel } from './label.mjs';
 import { applySeo, seoSettings } from './seo.mjs';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
 const seo = seoSettings(process.env);
-const projects = await loadCatalogue(root);
-const works = published(projects);
-// Fail before touching dist if configuration, metadata or media are invalid.
-for (const project of works) for (const field of ['capa', 'audio', 'video']) {
-  if (project[field] && !(await stat(new URL(project[field].slice(1), root)).catch(() => null))?.isFile()) throw new Error(`${project.slug}: arquivo ${project[field]} não encontrado.`);
+const tracks = await loadListening();
+const output = new Map();
+
+for (const page of pages) {
+  const source = await readFile(new URL(page.file, root), 'utf8');
+  const html = await renderLabel(source, tracks);
+  const artistImage = html.match(/<img class="artist-editorial" src="([^"]+)" alt="([^"]+)" width="(\d+)" height="(\d+)"/);
+  const image = artistImage && page.path?.startsWith('/artists/')
+    ? { path: artistImage[1], alt: artistImage[2], width: Number(artistImage[3]), height: Number(artistImage[4]) }
+    : undefined;
+  output.set(page.file, applySeo(html, { ...seo, page: page.path ? { ...page, image } : undefined }));
 }
 
-const home = { file: 'index.html', path: '/', name: 'Som, ambiente e narrativa.' };
-const catalogue = { file: 'trabalhos/index.html', path: '/trabalhos/', name: 'Projetos e estudos', type: 'CollectionPage' };
-const pages = [
-  home,
-  catalogue,
-  { file: 'playlists/index.html', path: '/playlists/', name: 'Coleções sonoras', type: 'CollectionPage' },
-  { file: 'estudio/index.html', path: '/estudio/', name: 'Estúdio e selo', type: 'AboutPage' },
-  { file: '404.html' },
-];
-const output = new Map();
-for (const page of pages) {
-  const html = renderCatalogue(await readFile(new URL(page.file, root), 'utf8'), projects);
-  output.set(page.file, applySeo(html, { ...seo, page: page.path ? page : undefined }));
+const resources = new Set([
+  '/sonora.css', '/label.css', '/site.js', '/logo.js',
+  '/assets/fonts/archivo-latin-wght-normal.woff2', '/assets/fonts/OFL-archivo.txt',
+  '/assets/fonts/instrument-sans-latin.woff2', '/assets/fonts/OFL-instrument-sans.txt',
+  '/assets/fonts/fraunces-italic-latin.woff2', '/assets/fonts/OFL-fraunces.txt',
+  '/assets/img/paper-grain.svg',
+  '/assets/identidade/favicon.png', '/assets/identidade/apple-touch-icon.png',
+  '/assets/identidade/assinatura-horizontal.webp',
+  '/assets/identidade/assinatura-principal.webp',
+  '/assets/identidade/vinil-poster.webp', '/assets/identidade/vinil-poster-mobile.webp',
+  '/assets/identidade/mesa.webp',
+]);
+
+for (const html of output.values()) {
+  for (const [, path] of html.matchAll(/\b(?:src|href)="(\/assets\/artists\/[^"]+)"/g)) resources.add(path);
 }
-const template = await readFile(new URL('scripts/project-template.html', root), 'utf8');
-for (const project of works) {
-  const path = `/projetos/${project.slug}/`;
-  const page = {
-    path,
-    name: project.titulo,
-    image: { path: project.capa, alt: project.capaAlt },
-    breadcrumbs: [{ path: home.path, name: 'Início' }, catalogue, { path, name: project.titulo }],
-  };
-  pages.push(page);
-  output.set(`${path.slice(1)}index.html`, applySeo(renderProject(template, project), { ...seo, page }));
+if (tracks.length) {
+  resources.add('/player.css');
+  resources.add('/player.js');
+  for (const { mp3, aac } of tracks) {
+    resources.add(mp3);
+    resources.add(aac);
+  }
+}
+
+for (const path of resources) {
+  if (!await fileExists(path)) throw new Error(`Arquivo público não encontrado: ${path}`);
 }
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
-for (const file of ['sonora.css', 'player.css', 'site.js', 'logo.js', 'estudos.js', 'player.js', 'assets']) await cp(new URL(file, root), new URL(file, dist), { recursive: true });
+for (const path of resources) {
+  const target = new URL(path.slice(1), dist);
+  await mkdir(new URL('./', target), { recursive: true });
+  await cp(new URL(path.slice(1), root), target);
+}
 for (const [path, html] of output) {
   const target = new URL(path, dist);
   await mkdir(new URL('./', target), { recursive: true });
   await writeFile(target, html);
 }
-// Drafts stay local, including their metadata. Old synthetic demos are not published.
-await writeFile(new URL('assets/catalogo.json', dist), JSON.stringify(works, null, 2) + '\n');
-await rm(new URL('assets/audio/faixas.js', dist), { force: true });
-await rm(new URL('assets/audio/comparacao.js', dist), { force: true });
+
 const robots = 'User-agent: *\nAllow: /\n' + (seo.index ? `\nSitemap: ${seo.origin}/sitemap.xml\n` : '');
 await writeFile(new URL('robots.txt', dist), robots);
 if (seo.index) {
   const urls = pages.filter(page => page.path).map(({ path }) => `  <url><loc>${escapeHtml(seo.origin + path)}</loc></url>`);
   await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 }
-console.log(`Abt Sonora: ${output.size} páginas em dist/. ${works.length} obras publicadas. Indexação ${seo.index ? 'liberada' : 'bloqueada'}.`);
+console.log(`Abt Sonora: ${output.size} páginas em dist/. ${tracks.length} faixas no player. Indexação ${seo.index ? 'liberada' : 'bloqueada'}.`);

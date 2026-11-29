@@ -1,0 +1,48 @@
+      <div class="record-player" id="vitrola" tabindex="-1" data-record-player lang="pt-BR" data-tone="{{TRACK_ID}}" role="group" aria-label="Vitrola da Abt Sonora">
+        <div class="record-console">
+          <div class="record-current" aria-live="polite">
+            <p class="eyebrow" data-record-category>{{ARTIST}}</p>
+            <h3 data-record-title>{{TITLE}}</h3>
+          </div>
+          <div class="record-controls" data-record-controls hidden>
+            <div class="record-transport">
+              <button class="record-control" type="button" data-record-previous aria-label="Faixa anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zm13 0L8 12l10 7z" fill="currentColor"/></svg></button>
+              <button class="record-play" type="button" data-record-play aria-label="Reproduzir faixa"><i class="play-icon" aria-hidden="true"></i></button>
+              <button class="record-control" type="button" data-record-next aria-label="Próxima faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM6 5l10 7-10 7z" fill="currentColor"/></svg></button>
+              <button class="record-control record-mute" type="button" data-record-mute aria-label="Silenciar áudio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="record-sound-waves" d="M15 9a4 4 0 0 1 0 6m3-8a8 8 0 0 1 0 10"/><path class="record-sound-cross" d="m16 10 5 5m0-5-5 5"/></svg></button>
+            </div>
+            <div class="record-timeline">
+              <span data-record-time aria-hidden="true">0:00</span>
+              <label class="visually-hidden" for="record-seek">Posição na faixa</label>
+              <input id="record-seek" data-record-seek type="range" min="0" max="0.1" step="0.1" value="0" disabled>
+              <span data-record-duration aria-hidden="true">0:00</span>
+            </div>
+          </div>
+          <audio controls preload="none" aria-label="Ouvir {{TITLE}}">
+            <source src="{{AAC}}" type="audio/mp4">
+            <source src="{{MP3}}" type="audio/mpeg">
+          </audio>
+          <p class="record-error" data-media-error role="alert" hidden>Não foi possível reproduzir esta faixa. Tente novamente ou escolha outra.</p>
+        </div>
+        <div class="record-stage" aria-hidden="true">
+          <div class="record-artwork">
+            <div class="record-vinyl">
+              <img class="record-label" data-record-cover src="{{COVER}}" alt="" width="512" height="512" loading="lazy" decoding="async">
+            </div>
+            <canvas class="record-spectrum" data-record-spectrum></canvas>
+          </div>
+          <img class="record-signature" src="/assets/identidade/assinatura-horizontal.webp" width="466" height="47" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="record-details">
+          <p class="record-description" data-record-description>{{DESCRIPTION}}</p>
+          <ul class="record-queue" aria-label="Faixas da seleção">
+            <!--record-queue-->
+          </ul>
+        </div>
+      </div>
+<!--record-mini-->
+  <div class="record-mini" data-record-mini lang="pt-BR" role="group" aria-label="Controle compacto da vitrola" hidden>
+    <img data-mini-cover src="{{COVER}}" width="48" height="48" alt="" loading="lazy" decoding="async">
+    <div><span data-mini-state>Em reprodução</span><strong data-mini-title>{{TITLE}}</strong></div>
+    <button class="record-play" type="button" data-mini-play data-playing aria-label="Pausar faixa"><i class="play-icon" aria-hidden="true"></i></button>
+  </div>

@@ -4,72 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B0B0E">
-  <meta name="description" content="Explore projetos e estudos de som da Abt Sonora, entre música, paisagens sonoras e audiovisual. Conheça escolhas de arranjo, ritmo e timbre.">
+  <meta name="description" content="Conheça Pacific Days, de People in Pictures, e o EP de estreia de East of Monday, os primeiros títulos do catálogo da Abt Sonora.">
   <meta name="robots" content="noindex, nofollow">
-  <title>Projetos e estudos de som | Abt Sonora</title>
+  <title>Lançamentos | Abt Sonora</title>
   <link rel="icon" href="/assets/identidade/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/identidade/apple-touch-icon.png">
   <!--seo-->
   <!--/seo-->
   <link rel="stylesheet" href="/sonora.css">
+  <link rel="stylesheet" href="/label.css">
   <script src="/site.js" defer></script>
   <script src="/logo.js" type="module"></script>
 </head>
-<body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="header shell">
-    <a class="brand" href="/" aria-label="Abt Sonora, início" data-logo>
-      <img src="/assets/identidade/assinatura-horizontal.webp" width="466" height="47" alt="Abt Sonora">
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <span aria-hidden="true">+</span></button>
-    <nav id="menu" aria-label="Principal">
-      <a href="/">Home</a>
-      <a href="/trabalhos/" aria-current="page">Projetos e estudos</a>
-      <a href="/playlists/">Coleções sonoras</a>
-      <a href="/estudio/">Estúdio</a>
-      <a class="header-listen" href="/#vitrola"><i class="vinyl-icon" aria-hidden="true"></i>Abrir vitrola</a>
-    </nav>
-  </header>
-  <main id="conteudo">
-    <section class="internal-hero project-index-hero" aria-labelledby="work-title">
-      <div class="shell internal-copy">
-        <h1 id="work-title">Projetos e estudos</h1>
-        <p>Composições, filmes e experimentos que exploram o encontro entre som e imagem.</p>
-        <span class="catalogue-count"><!--count:start-->Ainda não há obras publicadas<!--count:end--></span>
-      </div>
-    </section>
-    <section class="catalogue shell" aria-label="Trabalhos do estúdio">
-      <!--catalogue:start-->
-      <article class="catalogue-empty process-study">
-        <img src="/assets/identidade/mesa.webp" width="1536" height="512" alt="Mesa de som iluminada em âmbar." decoding="async">
-        <div>
-          <p class="eyebrow">Estudo de processo</p>
-          <h2>Uma ideia, três escutas</h2>
-          <p>Quatro compassos a 80 bpm formam a base das três versões. A melodia e o andamento são os mesmos em todas, então dá para perceber o que cada camada acrescenta.</p>
-          <a class="outline-button" href="/#laboratorio">Experimentar os arranjos</a>
-          <dl class="process-arrangements">
-            <div><dt>Essência</dt><dd>Teclas, acordes curtos e espaço entre as notas.</dd></div>
-            <div><dt>Pulso</dt><dd>Baixo e bateria mudam os acentos da frase.</dd></div>
-            <div><dt>Horizonte</dt><dd>Notas sustentadas e ecos preenchem os intervalos.</dd></div>
-          </dl>
+<body class="label-site">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="label-masthead">
+    <header class="header shell">
+      <a class="brand" href="/" aria-label="Abt Sonora, início" data-logo>
+        <img src="/assets/identidade/assinatura-horizontal.webp" width="466" height="47" alt="Abt Sonora">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <span aria-hidden="true">+</span></button>
+      <nav id="menu" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/#artists">Artistas</a>
+        <a href="/trabalhos/" aria-current="page">Lançamentos</a>
+        <a href="/estudio/">O selo</a>
+        <a class="label-listen-link" href="/#listen">Ouvir</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main">
+    <section class="shell label-inner">
+      <header class="label-page-head">
+        <h1>Lançamentos</h1>
+        <p class="label-lede">O catálogo estreia com as melodias costeiras de Pacific Days e as guitarras de East of Monday.</p>
+      </header>
+      <article class="release-detail people" id="pacific-days" aria-labelledby="pacific-days-title">
+        <img class="release-cover" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="Capa de Pacific Days" loading="lazy" decoding="async">
+        <div class="release-detail-copy">
+          <p class="label-kicker">Álbum de estreia</p>
+          <h2 id="pacific-days-title">Pacific Days</h2>
+          <p class="release-credit"><a href="/artists/people-in-pictures/">People in Pictures</a></p>
+          <p>Guitarras enevoadas e melodias quentes dão forma a canções sobre o verão, a distância e as lembranças que ficam. Do indie costeiro ao pop psicodélico, o disco carrega a sensação de uma viagem que ainda não acabou.</p>
+          <!--listen:people-in-pictures-->
         </div>
       </article>
-      <!--catalogue:end-->
+      <article class="release-detail east" id="east-of-monday" aria-labelledby="east-of-monday-title">
+        <img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="Capa do EP East of Monday" loading="lazy" decoding="async">
+        <div class="release-detail-copy">
+          <p class="label-kicker">EP de estreia</p>
+          <h2 id="east-of-monday-title">East of Monday</h2>
+          <p class="release-credit"><a href="/artists/east-of-monday/">East of Monday</a></p>
+          <p>Cinco faixas de guitarras expressivas, bateria firme e refrões marcantes, entre o rock alternativo e o heartland rock.</p>
+          <ol class="tracklist" aria-label="Faixas do EP East of Monday">
+            <li>Nothing Left to Lose</li>
+            <li>Under My Skin</li>
+            <li>Somewhere We Belong</li>
+            <li>Still Got the Night</li>
+            <li>Good for Nothing</li>
+          </ol>
+          <!--listen:east-of-monday-->
+        </div>
+      </article>
     </section>
   </main>
-  <footer class="footer shell" id="rodape">
-    <div class="footer-main">
-      <a class="footer-brand" href="/" aria-label="Abt Sonora, início" data-logo="footer">
-        <img src="/assets/identidade/assinatura-principal.webp" alt="Abt Sonora · Creative Audio Studio" width="810" height="287" loading="lazy" decoding="async">
-      </a>
-      <nav class="footer-nav" aria-label="Rodapé">
-        <a href="/trabalhos/">Projetos e estudos</a><a href="/playlists/">Coleções sonoras</a><a href="/estudio/">Estúdio</a><a href="/estudio/#contato">Contato</a>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <p>© <span data-year>2026</span> Abt Sonora <span>/</span> <a href="https://abt.dev.br/">ABT Tecnologia</a></p>
-      <a href="#conteudo">Voltar ao topo</a>
-    </div>
-  </footer>
+  <div class="label-colophon">
+    <footer class="shell label-footer">
+      <div class="label-footer-main">
+        <a class="footer-brand" href="/" aria-label="Abt Sonora, início" data-logo="footer">
+          <img src="/assets/identidade/assinatura-principal.webp" width="810" height="287" alt="Abt Sonora · Creative Audio Studio" loading="lazy" decoding="async">
+        </a>
+        <nav class="label-footer-nav" aria-label="Rodapé">
+          <a href="/#artists">Artistas</a>
+          <a href="/trabalhos/">Lançamentos</a>
+          <a href="/estudio/">O selo</a>
+          <a href="/#listen">Ouvir</a>
+        </nav>
+        <a class="label-contact" href="mailto:contato@abt.dev.br">contato@abt.dev.br</a>
+      </div>
+      <div class="label-footer-bottom">
+        <p>© <span data-year>2026</span> Abt Sonora</p>
+        <a href="https://abt.dev.br/">Parte do ecossistema Abt</a>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

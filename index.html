@@ -4,224 +4,155 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B0B0E">
-  <meta name="description" content="A Abt Sonora é um estúdio criativo e selo musical independente dedicado à composição, à produção audiovisual e à experimentação sonora.">
+  <meta name="description" content="A Abt Sonora é um selo musical independente e estúdio autoral. Conheça People in Pictures, East of Monday e os primeiros lançamentos do catálogo.">
   <meta name="robots" content="noindex, nofollow">
-  <title>Abt Sonora | Estúdio criativo e selo musical</title>
+  <title>Abt Sonora | Selo musical independente e estúdio autoral</title>
   <link rel="icon" href="/assets/identidade/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/identidade/apple-touch-icon.png">
   <!--seo-->
   <!--/seo-->
   <link rel="preload" href="/assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/sonora.css">
-  <link rel="stylesheet" href="/player.css">
+  <link rel="stylesheet" href="/label.css">
+  <!--player-resources-->
   <script src="/site.js" defer></script>
   <script src="/logo.js" type="module"></script>
-  <script src="/player.js" type="module"></script>
-  <script src="/estudos.js" defer></script>
 </head>
-<body class="home">
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="header shell">
-    <a class="brand" href="/" aria-label="Abt Sonora, início" data-logo>
-      <img src="/assets/identidade/assinatura-horizontal.webp" width="466" height="47" alt="Abt Sonora">
-    </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <span aria-hidden="true">+</span></button>
-    <nav id="menu" aria-label="Principal">
-      <a href="/" aria-current="page">Home</a>
-      <a href="/trabalhos/">Projetos e estudos</a>
-      <a href="/playlists/">Coleções sonoras</a>
-      <a href="/estudio/">Estúdio</a>
-      <a class="header-listen" href="#vitrola"><i class="vinyl-icon" aria-hidden="true"></i>Abrir vitrola</a>
-    </nav>
-  </header>
-  <main id="conteudo">
-    <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-backdrop" aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="/assets/identidade/estudio-poente-mobile.webp">
-        <img src="/assets/identidade/estudio-poente.webp" alt="" width="1922" height="818" fetchpriority="high" decoding="async">
-      </picture>
-      <div class="hero-inner shell">
-        <div class="hero-copy">
-          <p class="eyebrow">Estúdio criativo e selo musical independente</p>
-          <h1 id="hero-title"><span>Som, ambiente</span> <span>e narrativa.</span></h1>
-          <p class="hero-lead">Composição, produção audiovisual e experimentação sonora.</p>
-          <div class="hero-actions">
-            <a class="hero-play" href="#vitrola" data-start-record><i class="play-icon" aria-hidden="true"></i><span>Ouvir seleção</span></a>
-            <svg class="hero-wave" viewBox="0 0 190 40" width="190" height="40" aria-hidden="true"><defs><linearGradient id="hero-spectrum"><stop stop-color="#FF7A00"/><stop offset=".36" stop-color="#E63966"/><stop offset=".68" stop-color="#7A3FF2"/><stop offset="1" stop-color="#00A7E1"/></linearGradient></defs><path d="M0 20h190M2 19v2M7 18v4M12 15v10M17 17.5v5M22 12v16M27 15.5v9M32 8.5v23M37 14.5v11M42 5.5v29M47 13v14M52 1.5v37M57 11.5v17M62 4.5v31M67 14v12M72 7.5v25M77 15v10M82 3v34M87 13v14M92 7v26M97 11.5v17M102 2.5v35M107 14v12M112 8.5v23M117 15v10M122 5v30M127 13.5v13M132 7v26M137 11v18M142 14v12M147 9v22M152 15v10M157 12.5v15M162 16.5v7M167 15v10M172 17v6M177 16.5v7M182 18.5v3M187 19v2" fill="none" stroke="url(#hero-spectrum)" stroke-width="1.15" stroke-linecap="round"/></svg>
+<body class="label-site home">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="label-masthead">
+    <header class="header shell">
+      <a class="brand" href="/" aria-label="Abt Sonora, início" data-logo>
+        <img src="/assets/identidade/assinatura-horizontal.webp" width="466" height="47" alt="Abt Sonora">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <span aria-hidden="true">+</span></button>
+      <nav id="menu" aria-label="Navegação principal">
+        <a href="/" aria-current="page">Início</a>
+        <a href="/#artists">Artistas</a>
+        <a href="/trabalhos/">Lançamentos</a>
+        <a href="/estudio/">O selo</a>
+        <a class="label-listen-link" href="/#listen">Ouvir</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main">
+    <section class="label-hero" aria-labelledby="hero-title">
+      <div class="label-hero-inner shell">
+        <div class="label-hero-copy">
+          <p class="label-kicker">Selo musical independente e estúdio autoral</p>
+          <h1 id="hero-title" lang="en">Independent in spirit.<br><em>Timeless in sound.</em></h1>
+          <p class="label-lede">Entre a música alternativa, as canções que atravessam décadas e a cultura de agora.</p>
+          <div class="label-actions">
+            <a class="label-button" href="#artists">Conhecer os artistas</a>
+            <a class="label-link" href="#releases">Ver lançamentos</a>
           </div>
         </div>
+        <picture class="label-hero-image">
+          <source media="(max-width: 800px)" srcset="/assets/identidade/vinil-poster-mobile.webp" width="720" height="809">
+          <img src="/assets/identidade/vinil-poster.webp" width="1872" height="780" alt="Close de um disco de vinil, com sulcos iluminados e rótulo vermelho." fetchpriority="high" decoding="async">
+        </picture>
       </div>
     </section>
-    <section class="collection-shelf" aria-labelledby="collections-title" data-collection>
-      <div class="collection-intro">
-        <h2 id="collections-title">Explore nossas coleções</h2>
-        <div class="carousel-controls" data-collection-controls hidden>
-          <button type="button" aria-label="Coleção anterior" aria-controls="collections" data-previous aria-disabled="true"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" aria-label="Próxima coleção" aria-controls="collections" data-next><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <span class="visually-hidden" role="status" data-collection-status></span>
+    <section class="label-section shell" id="artists" aria-labelledby="artists-title">
+      <div class="label-section-head">
+        <h2 id="artists-title">Artistas</h2>
+      </div>
+      <div class="artist-index">
+        <article class="artist-entry people">
+          <div class="artist-visual">
+            <img class="artist-editorial" src="/assets/artists/people-in-pictures/editorial.webp" alt="" width="1320" height="880" loading="lazy" decoding="async">
+            <img class="artist-wordmark" src="/assets/artists/people-in-pictures/logo.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+          </div>
+          <div class="artist-entry-text">
+            <p class="label-kicker">Indie costeiro · Dream pop</p>
+            <h3 class="visually-hidden">People in Pictures</h3>
+            <p>Melodias solares e guitarras enevoadas. Canções sobre o verão, a estrada e as lembranças que a gente traz de volta.</p>
+            <a class="label-link" href="/artists/people-in-pictures/" aria-label="Conhecer People in Pictures">Conhecer a banda</a>
+          </div>
+        </article>
+        <article class="artist-entry east">
+          <div class="artist-visual">
+            <img class="artist-editorial" src="/assets/artists/east-of-monday/editorial.webp" alt="" width="1320" height="880" loading="lazy" decoding="async">
+            <img class="artist-wordmark" src="/assets/artists/east-of-monday/logo.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+          </div>
+          <div class="artist-entry-text">
+            <p class="label-kicker">Indie rock melódico · Rock alternativo</p>
+            <h3 class="visually-hidden">East of Monday</h3>
+            <p>Guitarras expressivas, bateria inquieta e refrões que dão vontade de cantar junto.</p>
+            <a class="label-link" href="/artists/east-of-monday/" aria-label="Conhecer East of Monday">Conhecer a banda</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="label-section release-home" id="releases" aria-labelledby="releases-title">
+      <div class="shell">
+        <div class="label-section-head">
+          <h2 id="releases-title">Lançamentos em destaque</h2>
+          <a class="label-link" href="/trabalhos/">Ver catálogo</a>
+        </div>
+        <div class="release-index">
+          <article class="release-entry people">
+            <a class="release-sleeve" href="/trabalhos/#pacific-days" aria-labelledby="featured-pacific">
+              <img class="release-cover" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="" loading="lazy" decoding="async">
+              <span class="label-kicker">Álbum de estreia</span>
+              <h3 id="featured-pacific">Pacific Days</h3>
+            </a>
+            <p class="release-credit"><a href="/artists/people-in-pictures/">People in Pictures</a></p>
+            <p>Indie costeiro e dream pop em canções sobre o verão, a distância e o que fica.</p>
+            <!--listen:people-in-pictures-->
+          </article>
+          <article class="release-entry east">
+            <a class="release-sleeve" href="/trabalhos/#east-of-monday" aria-labelledby="featured-monday">
+              <img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="" loading="lazy" decoding="async">
+              <span class="label-kicker">EP de estreia</span>
+              <h3 id="featured-monday">East of Monday</h3>
+            </a>
+            <p class="release-credit"><a href="/artists/east-of-monday/">East of Monday</a></p>
+            <p>Cinco faixas que juntam os refrões do heartland rock ao impulso do indie rock.</p>
+            <!--listen:east-of-monday-->
+          </article>
         </div>
       </div>
-      <div class="collection-window" data-collection-window>
-        <ul class="collection-track" id="collections">
-          <li><a class="collection-card" href="/playlists/#ambientes">
-            <img src="/assets/identidade/ambientes.webp" width="768" height="512" alt="" decoding="async">
-            <span class="collection-copy"><strong>Ambientes</strong><span>Sons que transportam</span></span>
-          </a></li>
-          <li><a class="collection-card" href="/playlists/#cinematicas">
-            <img src="/assets/identidade/cinematicas.webp" width="768" height="512" alt="" decoding="async">
-            <span class="collection-copy"><strong>Cinemáticas</strong><span>Trilhas e paisagens sonoras</span></span>
-          </a></li>
-          <li><a class="collection-card" href="/playlists/#natureza">
-            <img src="/assets/identidade/natureza.webp" width="768" height="512" alt="" decoding="async">
-            <span class="collection-copy"><strong>Natureza</strong><span>Texturas inspiradas na natureza</span></span>
-          </a></li>
-          <li><a class="collection-card" href="/playlists/#foco">
-            <img src="/assets/identidade/foco.webp" width="768" height="512" alt="" decoding="async">
-            <span class="collection-copy"><strong>Foco</strong><span>Ambientes para concentração</span></span>
-          </a></li>
-        </ul>
+    </section>
+    <section class="label-section label-listening" id="listen" aria-labelledby="listen-title">
+      <div class="shell">
+        <div class="label-section-head">
+          <h2 id="listen-title">Ouvir</h2>
+        </div>
+        <!--label-player-->
       </div>
     </section>
-    <section class="section-shell shell" id="escuta" aria-labelledby="listening-title">
-      <div class="section-heading record-heading">
+    <section class="label-philosophy" aria-labelledby="philosophy-title">
+      <div class="shell philosophy-inner">
+        <p class="label-kicker">Nossa filosofia</p>
         <div>
-          <p class="eyebrow">Seleção do estúdio</p>
-          <h2 id="listening-title">Sessão de escuta.</h2>
-          <p>Da chuva atrás da janela ao último brilho no horizonte. Quatro esboços de 24 segundos, cada um com uma maneira de construir um lugar pelo som.</p>
+          <h2 id="philosophy-title">Música que vale descobrir.<br><em>Discos que vale guardar.</em></h2>
+          <p>Acreditamos que música boa não tem prazo de validade. Ouvimos o passado com atenção, fazemos discos no presente e mantemos os ouvidos abertos para o que vem depois. Escolhemos pelo caráter das canções e pelo que elas fazem sentir.</p>
+          <a class="label-link" href="/estudio/">Conhecer o selo</a>
         </div>
-        <a class="text-link" href="/playlists/">Explorar coleções</a>
-      </div>
-      <div class="record-player" id="vitrola" tabindex="-1" data-record-player data-tone="cinematicas" role="group" aria-label="Player da seleção do estúdio">
-        <div class="record-console">
-          <div class="record-current" aria-live="polite">
-            <p class="eyebrow" data-record-category>Cinemáticas</p>
-            <h3 data-record-title>Última luz</h3>
-          </div>
-          <div class="record-controls" data-record-controls hidden>
-            <div class="record-transport">
-              <button class="record-control" type="button" data-record-previous aria-label="Faixa anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zm13 0L8 12l10 7z" fill="currentColor"/></svg></button>
-              <button class="record-play" type="button" data-record-play aria-label="Reproduzir faixa"><i class="play-icon" aria-hidden="true"></i></button>
-              <button class="record-control" type="button" data-record-next aria-label="Próxima faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM6 5l10 7-10 7z" fill="currentColor"/></svg></button>
-              <button class="record-control record-mute" type="button" data-record-mute aria-label="Silenciar áudio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="record-sound-waves" d="M15 9a4 4 0 0 1 0 6m3-8a8 8 0 0 1 0 10"/><path class="record-sound-cross" d="m16 10 5 5m0-5-5 5"/></svg></button>
-            </div>
-            <div class="record-timeline">
-              <span data-record-time aria-hidden="true">0:00</span>
-              <label class="visually-hidden" for="record-seek">Posição na faixa</label>
-              <input id="record-seek" data-record-seek type="range" min="0" max="24" step="0.1" value="0" disabled>
-              <span data-record-duration aria-hidden="true">0:24</span>
-            </div>
-          </div>
-          <audio controls preload="none" aria-label="Ouvir Última luz">
-            <source src="/assets/audio/escutas/cinematicas.m4a" type="audio/mp4">
-            <source src="/assets/audio/escutas/cinematicas.mp3" type="audio/mpeg">
-          </audio>
-          <p class="record-error" data-media-error role="alert" hidden>Não foi possível reproduzir esta faixa. Tente novamente ou escolha outra.</p>
-        </div>
-        <div class="record-stage" aria-hidden="true">
-          <div class="record-artwork">
-            <div class="record-vinyl">
-              <img class="record-label" data-record-cover src="/assets/identidade/cinematicas.webp" alt="" width="768" height="512" loading="lazy" decoding="async">
-            </div>
-            <canvas class="record-spectrum" data-record-spectrum></canvas>
-          </div>
-          <img class="record-signature" src="/assets/identidade/assinatura-horizontal.webp" width="466" height="47" alt="" loading="lazy" decoding="async">
-        </div>
-        <div class="record-details">
-          <p class="record-description" data-record-description>Teclas e harmonias longas acompanham o instante em que o sol desce e a paisagem começa a perder a cor.</p>
-          <ul class="record-queue" aria-label="Faixas da seleção">
-            <li><a href="/playlists/#cinematicas" data-record-track="cinematicas" data-src="/assets/audio/escutas/cinematicas.mp3" data-description="Teclas e harmonias longas acompanham o instante em que o sol desce e a paisagem começa a perder a cor." aria-current="true">
-              <img src="/assets/identidade/cinematicas.webp" alt="" width="768" height="512" loading="lazy" decoding="async"><span><strong>Última luz</strong><small>Cinemáticas</small></span><i class="play-icon" aria-hidden="true"></i>
-            </a></li>
-            <li><a href="/playlists/#ambientes" data-record-track="ambientes" data-src="/assets/audio/escutas/ambientes.mp3" data-description="A chuva ocupa o fundo. Entre uma nota e outra, sobra espaço para imaginar o lado de dentro de uma cabana.">
-              <img src="/assets/identidade/ambientes.webp" alt="" width="768" height="512" loading="lazy" decoding="async"><span><strong>Abrigo na chuva</strong><small>Ambientes</small></span><i class="play-icon" aria-hidden="true"></i>
-            </a></li>
-            <li><a href="/playlists/#natureza" data-record-track="natureza" data-src="/assets/audio/escutas/natureza.mp3" data-description="Uma maré recriada em camadas de ruído. A espuma cresce, se desfaz e deixa o próximo movimento aparecer.">
-              <img src="/assets/identidade/natureza.webp" alt="" width="768" height="512" loading="lazy" decoding="async"><span><strong>Maré de fundo</strong><small>Natureza</small></span><i class="play-icon" aria-hidden="true"></i>
-            </a></li>
-            <li><a href="/playlists/#foco" data-record-track="foco" data-src="/assets/audio/escutas/foco.mp3" data-description="Teclas em repetição suave e uma textura inspirada no vinil deixam o pulso aparecer aos poucos.">
-              <img src="/assets/identidade/foco.webp" alt="" width="768" height="512" loading="lazy" decoding="async"><span><strong>Giro lento</strong><small>Foco</small></span><i class="play-icon" aria-hidden="true"></i>
-            </a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="listening-notes">
-        <article><h3>O espaço também compõe.</h3><p>Em <em>Abrigo na chuva</em>, a distância entre as notas deixa a chuva tomar a frente. Em <em>Maré de fundo</em>, é o próprio movimento da água recriada que define o ritmo.</p></article>
-        <article><h3>O tempo muda a cena.</h3><p><em>Última luz</em> deixa os acordes durarem, como em um plano longo. Em <em>Giro lento</em>, a repetição dá estrutura à faixa e deixa as pequenas mudanças de timbre mais audíveis.</p></article>
-      </div>
-    </section>
-    <section class="section-shell shell" id="laboratorio" aria-labelledby="study-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Laboratório de arranjo</p><h2 id="study-title">Uma ideia, três escutas.</h2></div>
-      </div>
-      <div class="listening-desk" data-study data-arrangement="essencia">
-        <div class="study-console">
-          <p>Dê play e troque de arranjo enquanto toca.</p>
-          <div class="study-transport">
-            <button class="outline-button study-play" type="button" data-study-play disabled><span aria-hidden="true">▶</span><span data-play-label>Ouvir estudo</span></button>
-            <output class="study-clock" data-study-time aria-live="off" aria-label="Tempo de reprodução">0:00 / 0:12</output>
-          </div>
-          <div class="study-modes" role="group" aria-label="Arranjo">
-            <button type="button" data-mix="essencia" aria-pressed="true">Essência</button>
-            <button type="button" data-mix="pulso" aria-pressed="false">Pulso</button>
-            <button type="button" data-mix="horizonte" aria-pressed="false">Horizonte</button>
-          </div>
-          <label class="visually-hidden" for="study-seek">Posição no estudo</label>
-          <input id="study-seek" class="study-seek" type="range" min="0" max="12" step="0.1" value="0" aria-valuetext="0 segundos de 12" disabled>
-          <p class="study-description" data-study-description aria-live="polite">As teclas fazem a melodia e os acordes. Notas curtas e pausas deixam cada frase aparecer.</p>
-          <p class="study-error" data-study-error role="alert" hidden>Não foi possível iniciar o áudio. Tente novamente.</p>
-          <noscript><p>Ative o JavaScript para ouvir este estudo interativo.</p></noscript>
-        </div>
-        <figure class="study-layers">
-          <figcaption>Camadas do arranjo</figcaption>
-          <div class="study-layer study-layer--keys" aria-hidden="true"><span>Teclas</span><span class="study-layer-track"></span></div>
-          <div class="study-layer study-layer--rhythm" aria-hidden="true"><span>Baixo e bateria</span><span class="study-layer-track"></span></div>
-          <div class="study-layer study-layer--space" aria-hidden="true"><span>Sustentação e eco</span><span class="study-layer-track"></span></div>
-          <p>Estudo de síntese · 4 compassos · 80 bpm</p>
-        </figure>
-      </div>
-    </section>
-    <section class="section-shell shell home-projects" aria-labelledby="projects-title" data-reveal>
-      <div class="section-heading">
-        <h2 id="projects-title">Projetos e estudos</h2>
-        <a class="text-link" href="/trabalhos/">Ver catálogo</a>
-      </div>
-      <!--featured:start-->
-      <div class="feature-panel">
-        <img src="/assets/identidade/costa.webp" width="1536" height="512" alt="" loading="lazy" decoding="async">
-        <div><h3>Uma ideia, três escutas</h3><p>Compare o efeito do ritmo e do eco sobre a mesma frase musical.</p><a class="outline-button" href="#laboratorio">Experimentar os arranjos</a></div>
-      </div>
-      <!--featured:end-->
-    </section>
-    <section class="section-shell shell studio-feature" aria-labelledby="studio-title" data-reveal>
-      <figure class="editorial-photo">
-        <img src="/assets/identidade/mesa.webp" width="1536" height="512" alt="Mesa de som com luzes âmbar." loading="lazy" decoding="async">
-      </figure>
-      <div class="editorial-copy">
-        <p class="eyebrow"><span class="brand-name">Abt Sonora</span></p><h2 id="studio-title">Um som pode abrir<br>uma paisagem.</h2>
-        <p>Desenvolvemos projetos musicais autorais, identidades artísticas e experiências que exploram a relação entre som, imagem e emoção.</p>
-        <p>Unimos sensibilidade artística, produção musical e tecnologia para criar universos que vão além da música.</p>
-        <a class="outline-button" href="/estudio/">Conhecer a Abt Sonora</a>
       </div>
     </section>
   </main>
-  <div class="record-mini" data-record-mini role="group" aria-label="Controle compacto da vitrola" hidden>
-    <img data-mini-cover src="/assets/identidade/cinematicas.webp" width="48" height="48" alt="" loading="lazy" decoding="async">
-    <div><span data-mini-state>Em reprodução</span><strong data-mini-title>Última luz</strong></div>
-    <button class="record-play" type="button" data-mini-play data-playing aria-label="Pausar faixa"><i class="play-icon" aria-hidden="true"></i></button>
+  <!--label-mini-->
+  <div class="label-colophon">
+    <footer class="shell label-footer">
+      <div class="label-footer-main">
+        <a class="footer-brand" href="/" aria-label="Abt Sonora, início" data-logo="footer">
+          <img src="/assets/identidade/assinatura-principal.webp" width="810" height="287" alt="Abt Sonora · Creative Audio Studio" loading="lazy" decoding="async">
+        </a>
+        <nav class="label-footer-nav" aria-label="Rodapé">
+          <a href="/#artists">Artistas</a>
+          <a href="/trabalhos/">Lançamentos</a>
+          <a href="/estudio/">O selo</a>
+          <a href="/#listen">Ouvir</a>
+        </nav>
+        <a class="label-contact" href="mailto:contato@abt.dev.br">contato@abt.dev.br</a>
+      </div>
+      <div class="label-footer-bottom">
+        <p>© <span data-year>2026</span> Abt Sonora</p>
+        <a href="https://abt.dev.br/">Parte do ecossistema Abt</a>
+      </div>
+    </footer>
   </div>
-  <footer class="footer shell" id="rodape">
-    <div class="footer-main">
-      <a class="footer-brand" href="/" aria-label="Abt Sonora, início" data-logo="footer">
-        <img src="/assets/identidade/assinatura-principal.webp" alt="Abt Sonora · Creative Audio Studio" width="810" height="287" loading="lazy" decoding="async">
-      </a>
-      <nav class="footer-nav" aria-label="Rodapé">
-        <a href="/trabalhos/">Projetos e estudos</a><a href="/playlists/">Coleções sonoras</a><a href="/estudio/">Estúdio</a><a href="/estudio/#contato">Contato</a>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <p>© <span data-year>2026</span> Abt Sonora <span>/</span> <a href="https://abt.dev.br/">ABT Tecnologia</a></p>
-      <a href="#conteudo">Voltar ao topo</a>
-    </div>
-  </footer>
 </body>
 </html>

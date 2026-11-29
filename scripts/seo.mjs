@@ -4,10 +4,10 @@ const defaultOrigin = 'https://sonora.abt.dev.br';
 const brand = 'Abt Sonora';
 const locale = 'pt-BR';
 const shareImage = {
-  path: '/assets/identidade/og-abt-sonora.jpg',
-  alt: 'Assinatura Abt Sonora sobre um estúdio de som ao pôr do sol',
-  width: 1200,
-  height: 630,
+  path: '/assets/identidade/vinil-poster.webp',
+  alt: 'Close de um disco de vinil, com sulcos iluminados e rótulo vermelho',
+  width: 1872,
+  height: 780,
 };
 const seoBlock = /\n[ \t]*<!--seo-->[\s\S]*?<!--\/seo-->/;
 
@@ -57,8 +57,8 @@ function structuredData(origin, page, image) {
         width: 180,
         height: 180,
       },
-      description: 'Estúdio criativo e selo musical independente dedicado à composição, à produção audiovisual e à experimentação sonora.',
-      parentOrganization: { '@type': 'Organization', name: 'ABT Tecnologia', url: 'https://abt.dev.br/' },
+      description: 'Selo musical independente e estúdio autoral dedicado ao desenvolvimento de artistas e à produção de discos próprios.',
+      parentOrganization: { '@type': 'Organization', name: 'Abt Tecnologia', url: 'https://abt.dev.br/' },
     }, {
       '@type': 'WebSite',
       '@id': websiteId,
