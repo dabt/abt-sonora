@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0B0E">
+  <meta name="theme-color" content="#1A1142">
   <meta name="description" content="People in Pictures combina indie costeiro, dream pop e pop psicodélico. Nas canções, o verão, as viagens e a juventude ganham a cor das lembranças.">
   <meta name="robots" content="noindex, nofollow">
   <title>People in Pictures | Abt Sonora</title>
@@ -11,9 +11,11 @@
   <link rel="apple-touch-icon" href="/assets/identidade/apple-touch-icon.png">
   <!--seo-->
   <!--/seo-->
+  <link rel="preload" href="/assets/fonts/anybody-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/sonora.css">
   <link rel="stylesheet" href="/label.css">
   <script src="/site.js" defer></script>
+  <script src="/deck.js" defer></script>
   <script src="/logo.js" type="module"></script>
 </head>
 <body class="label-site artist-page people">
@@ -42,23 +44,26 @@
             <span class="visually-hidden">People in Pictures</span>
             <img class="artist-wordmark" src="/assets/artists/people-in-pictures/logo.webp" alt="" width="720" height="480" decoding="async">
           </h1>
-          <p class="label-kicker">Indie costeiro · Indie rock · Dream pop · Pop psicodélico</p>
+          <ul class="genres" aria-label="Gêneros"><li>Indie costeiro</li><li>Indie rock</li><li>Dream pop</li><li>Pop psicodélico</li></ul>
           <p class="label-lede">People in Pictures combina indie costeiro, dream pop e pop psicodélico. Nas canções, o verão, as viagens e a juventude ganham a cor das lembranças.</p>
         </div>
         <img class="artist-editorial" src="/assets/artists/people-in-pictures/editorial.webp" alt="Um carro segue por uma estrada na costa do Pacífico ao fim da tarde." width="1320" height="880" decoding="async">
       </div>
     </section>
-    <section class="shell label-inner artist-discography" aria-labelledby="discography-title">
-      <div class="label-section-head">
+    <section class="artist-discography" aria-labelledby="discography-title">
+      <div class="shell label-section-head">
         <h2 id="discography-title">Discografia</h2>
         <a class="label-link" href="/trabalhos/#pacific-days">Ver no catálogo</a>
       </div>
-      <article class="release-detail people" aria-labelledby="release-title">
+      <article class="release-detail people" data-record-set aria-labelledby="release-title">
         <div class="release-artwork">
-          <img class="release-cover" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="Capa de Pacific Days" loading="lazy" decoding="async">
-          <figure class="label-photo release-detail-photo">
-            <img src="/assets/artists/people-in-pictures/pranchas-na-costa.webp" width="960" height="640" alt="Pranchas de surfe apoiadas em um carro antigo, com o Pacífico ao fundo." loading="lazy" decoding="async">
-          </figure>
+          <div class="disc">
+            <div class="disc-vinyl" data-vinyl aria-hidden="true">
+              <span class="disc-spin" data-spin><img class="disc-label" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="" decoding="async" draggable="false"></span>
+            </div>
+            <div class="disc-sleeve"><img class="release-cover" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="Capa de Pacific Days" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="disc-readout" data-readout aria-hidden="true" hidden>Arraste o disco para girar. Cada sulco é uma faixa.</p>
         </div>
         <div class="release-detail-copy">
           <p class="label-kicker">Álbum de estreia</p>
@@ -68,6 +73,9 @@
           <!--listen:people-in-pictures-->
         </div>
       </article>
+      <figure class="label-photo release-detail-photo">
+            <img src="/assets/artists/people-in-pictures/pranchas-na-costa.webp" width="960" height="640" alt="Pranchas de surfe apoiadas em um carro antigo, com o Pacífico ao fundo." loading="lazy" decoding="async">
+          </figure>
     </section>
   </main>
   <div class="label-colophon">

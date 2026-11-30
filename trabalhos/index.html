@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0B0E">
+  <meta name="theme-color" content="#1A1142">
   <meta name="description" content="Conheça Pacific Days, de People in Pictures, e o EP de estreia de East of Monday, os primeiros títulos do catálogo da Abt Sonora.">
   <meta name="robots" content="noindex, nofollow">
   <title>Lançamentos | Abt Sonora</title>
@@ -11,9 +11,11 @@
   <link rel="apple-touch-icon" href="/assets/identidade/apple-touch-icon.png">
   <!--seo-->
   <!--/seo-->
+  <link rel="preload" href="/assets/fonts/anybody-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/sonora.css">
   <link rel="stylesheet" href="/label.css">
   <script src="/site.js" defer></script>
+  <script src="/deck.js" defer></script>
   <script src="/logo.js" type="module"></script>
 </head>
 <body class="label-site">
@@ -34,13 +36,21 @@
     </header>
   </div>
   <main id="main">
-    <section class="shell label-inner">
-      <header class="label-page-head">
+    <section class="catalogue-page">
+      <header class="shell label-page-head">
         <h1>Lançamentos</h1>
         <p class="label-lede">O catálogo estreia com as melodias costeiras de Pacific Days e as guitarras de East of Monday.</p>
       </header>
-      <article class="release-detail people" id="pacific-days" aria-labelledby="pacific-days-title">
-        <img class="release-cover" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="Capa de Pacific Days" loading="lazy" decoding="async">
+      <article class="release-detail people" data-record-set id="pacific-days" aria-labelledby="pacific-days-title">
+        <div class="release-artwork">
+          <div class="disc">
+            <div class="disc-vinyl" data-vinyl aria-hidden="true">
+              <span class="disc-spin" data-spin><img class="disc-label" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="" decoding="async" draggable="false"></span>
+            </div>
+            <div class="disc-sleeve"><img class="release-cover" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="Capa de Pacific Days" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="disc-readout" data-readout aria-hidden="true" hidden>Arraste o disco para girar. Cada sulco é uma faixa.</p>
+        </div>
         <div class="release-detail-copy">
           <p class="label-kicker">Álbum de estreia</p>
           <h2 id="pacific-days-title">Pacific Days</h2>
@@ -50,8 +60,16 @@
           <!--listen:people-in-pictures-->
         </div>
       </article>
-      <article class="release-detail east" id="east-of-monday" aria-labelledby="east-of-monday-title">
-        <img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="Capa do EP East of Monday" loading="lazy" decoding="async">
+      <article class="release-detail east" data-record-set id="east-of-monday" aria-labelledby="east-of-monday-title">
+        <div class="release-artwork">
+          <div class="disc">
+            <div class="disc-vinyl" data-vinyl aria-hidden="true">
+              <span class="disc-spin" data-spin><img class="disc-label" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="" decoding="async" draggable="false"></span>
+            </div>
+            <div class="disc-sleeve"><img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="Capa do EP East of Monday" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="disc-readout" data-readout aria-hidden="true" hidden>Arraste o disco para girar. Cada sulco é uma faixa.</p>
+        </div>
         <div class="release-detail-copy">
           <p class="label-kicker">EP de estreia</p>
           <h2 id="east-of-monday-title">East of Monday</h2>

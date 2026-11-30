@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+  <!-- Transição desenhada a partir das ondas da logo. O que fica transparente deixa a página aparecer como a onda da frente. -->
+  <defs>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="660" y2="0">
+      <stop offset="0" stop-color="#ff9a2e" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#ff8a1f"/>
+      <stop offset=".6" stop-color="#ef4a17"/>
+      <stop offset="1" stop-color="#c31b45" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="360" y1="0" x2="1060" y2="0">
+      <stop offset="0" stop-color="#ff6b1a" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#ff7a18"/>
+      <stop offset=".52" stop-color="#ee3d22"/>
+      <stop offset=".74" stop-color="#a5164f"/>
+      <stop offset="1" stop-color="#4b2290" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c" gradientUnits="userSpaceOnUse" x1="760" y1="0" x2="1440" y2="0">
+      <stop offset="0" stop-color="#7a1f7a" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#5b218f"/>
+      <stop offset=".62" stop-color="#2b3bb0"/>
+      <stop offset=".86" stop-color="#1796d6"/>
+      <stop offset="1" stop-color="#1fb4e6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="d" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1440" y2="0">
+      <stop offset="0" stop-color="#c31b45" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#c31b45"/>
+      <stop offset=".56" stop-color="#5b2a9e"/>
+      <stop offset=".82" stop-color="#2458c4"/>
+      <stop offset="1" stop-color="#1796d6" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <path fill="#120b30" d="M0 0V104C110 104 190 62 310 62C400 62 440 86 500 70C550 52 590 14 680 14C790 14 850 96 960 92C1030 90 1060 56 1150 56C1260 56 1320 98 1440 96V0Z"/>
+  <path fill="url(#d)" opacity=".62" d="M200 96C360 74 470 38 590 48C760 62 800 120 980 100C1110 86 1220 46 1440 84V92C1260 76 1130 124 970 134C790 146 720 90 590 82C470 74 360 100 200 96Z"/>
+  <path fill="url(#a)" opacity=".9" d="M0 104C90 100 170 36 300 38C430 40 480 104 660 104C500 130 420 84 310 84C190 84 110 106 0 104Z"/>
+  <path fill="url(#c)" opacity=".86" d="M760 102C880 100 960 32 1100 34C1250 36 1300 98 1440 96C1320 122 1230 82 1130 82C1010 84 920 126 760 102Z"/>
+  <path fill="url(#b)" opacity=".9" d="M360 94C500 88 550 1 690 3C830 5 880 96 1060 94C900 130 800 52 680 52C570 50 500 100 360 94Z"/>
+  <g fill="none" stroke="#ffe4bd" stroke-width="1" opacity=".38">
+    <path vector-effect="non-scaling-stroke" d="M0 104C90 100 170 36 300 38C430 40 480 104 660 104"/>
+    <path vector-effect="non-scaling-stroke" d="M360 94C500 88 550 1 690 3C830 5 880 96 1060 94"/>
+    <path vector-effect="non-scaling-stroke" d="M760 102C880 100 960 32 1100 34C1250 36 1300 98 1440 96"/>
+  </g>
+</svg>

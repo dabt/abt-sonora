@@ -20,17 +20,17 @@ for (const page of pages) {
 }
 
 const resources = new Set([
-  '/sonora.css', '/label.css', '/site.js', '/logo.js',
+  '/sonora.css', '/label.css', '/site.js', '/logo.js', '/deck.js',
+  '/assets/fonts/anybody-latin-wdth-wght.woff2', '/assets/fonts/OFL-anybody.txt',
   '/assets/fonts/archivo-latin-wght-normal.woff2', '/assets/fonts/OFL-archivo.txt',
   '/assets/fonts/instrument-sans-latin.woff2', '/assets/fonts/OFL-instrument-sans.txt',
-  '/assets/fonts/fraunces-italic-latin.woff2', '/assets/fonts/OFL-fraunces.txt',
   '/assets/img/paper-grain.svg',
-  '/assets/identidade/papel-de-impressao.webp',
   '/assets/identidade/favicon.png', '/assets/identidade/apple-touch-icon.png',
   '/assets/identidade/assinatura-horizontal.webp',
   '/assets/identidade/assinatura-principal.webp',
   '/assets/identidade/vinil-poster.webp', '/assets/identidade/vinil-poster-mobile.webp',
   '/assets/identidade/capas-de-vinil.webp',
+  '/assets/identidade/onda-transicao.svg',
   '/assets/identidade/mesa.webp',
 ]);
 

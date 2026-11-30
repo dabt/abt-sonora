@@ -19,7 +19,9 @@ A prévia local abre em http://127.0.0.1:4322/. O build estático sai em `dist/`
 - `trabalhos/index.html` reúne os lançamentos e suas faixas confirmadas.
 - `estudio/index.html` apresenta a filosofia do selo e o contato.
 - `artists/` contém as páginas individuais.
-- `label.css` aplica a direção de capas e pôsteres, com textura de impressão, tipografia de cartaz e as paletas das bandas. O site usa português, com apenas a assinatura do hero em inglês.
+- `label.css` aplica a direção "o disco é o índice". A base de cor vem do espectro da logo, cada banda tem o próprio ambiente e os títulos usam a fonte Anybody (OFL, via Fontsource), variando a largura. O site usa português, com apenas a assinatura do hero em inglês. As larguras e os tamanhos das quatro linhas do hero (`.lockup`) foram ajustados juntos; ao mudar o texto, ajuste os dois.
+- `assets/identidade/onda-transicao.svg` leva as ondas da logo para a saída do cabeçalho e a chegada do rodapé (espelhada). A parte transparente deixa a seção vizinha aparecer, por isso a primeira e a última seção de cada página têm um respiro com base em `--wave`.
+- `deck.js` transforma cada lista de faixas em sulcos no vinil, permite girar o disco arrastando e alterna os discos na home. Não reproduz nem simula áudio. Sem JavaScript, os dois discos e as listas continuam visíveis.
 - `scripts/label.mjs` prepara os links da seção Ouvir e preenche a marcação da vitrola em `scripts/player-template.html`. `player.js` e `player.css` são os arquivos originais do componente.
 - As coleções antigas, demos e estudos continuam no repositório. O build do selo publica apenas as páginas e os recursos do novo catálogo.
 
@@ -37,7 +39,7 @@ Prévias e builds locais padrão usam `noindex` e omitem o sitemap. A página 40
 
 A imagem do hero foi criada com ImageGen e mostra o detalhe de um disco de vinil com luz âmbar, rótulo vermelho e fundo verde-petróleo. As versões responsivas estão em `assets/identidade/vinil-poster*.webp`.
 
-Os dois logotipos, as duas capas e as duas imagens editoriais foram recriados com o ImageGen a partir dos três painéis fornecidos e exportados em WebP nas pastas `assets/artists/people-in-pictures/` e `assets/artists/east-of-monday/`. As imagens editoriais ilustram a direção visual de cada projeto. As fotos complementares mostram pranchas na costa, um amplificador de guitarra e uma coleção de discos. A textura em `assets/identidade/papel-de-impressao.webp` remete ao papel das capas impressas.
+Os dois logotipos, as duas capas e as duas imagens editoriais foram recriados com o ImageGen a partir dos três painéis fornecidos e exportados em WebP nas pastas `assets/artists/people-in-pictures/` e `assets/artists/east-of-monday/`. As imagens editoriais ilustram a direção visual de cada projeto. As fotos complementares mostram pranchas na costa, um amplificador de guitarra e uma coleção de discos. A textura em `assets/identidade/papel-de-impressao.webp` continua arquivada e não é usada na direção atual.
 
 <details>
 <summary>Prompts usados no ImageGen</summary>

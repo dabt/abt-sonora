@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0B0E">
+  <meta name="theme-color" content="#1A1142">
   <meta name="description" content="East of Monday faz rock alternativo melódico com influência do heartland rock. Riffs expressivos, bateria enérgica e vocais de personalidade desembocam em refrões para cantar alto.">
   <meta name="robots" content="noindex, nofollow">
   <title>East of Monday | Abt Sonora</title>
@@ -11,9 +11,11 @@
   <link rel="apple-touch-icon" href="/assets/identidade/apple-touch-icon.png">
   <!--seo-->
   <!--/seo-->
+  <link rel="preload" href="/assets/fonts/anybody-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/sonora.css">
   <link rel="stylesheet" href="/label.css">
   <script src="/site.js" defer></script>
+  <script src="/deck.js" defer></script>
   <script src="/logo.js" type="module"></script>
 </head>
 <body class="label-site artist-page east">
@@ -42,23 +44,26 @@
             <span class="visually-hidden">East of Monday</span>
             <img class="artist-wordmark" src="/assets/artists/east-of-monday/logo.webp" alt="" width="720" height="480" decoding="async">
           </h1>
-          <p class="label-kicker">Indie rock melódico · Rock alternativo · Heartland rock · Rock contemporâneo</p>
+          <ul class="genres" aria-label="Gêneros"><li>Indie rock melódico</li><li>Rock alternativo</li><li>Heartland rock</li><li>Rock contemporâneo</li></ul>
           <p class="label-lede">East of Monday faz rock alternativo melódico com influência do heartland rock. Riffs expressivos, bateria enérgica e vocais de personalidade desembocam em refrões para cantar alto.</p>
         </div>
         <img class="artist-editorial" src="/assets/artists/east-of-monday/editorial.webp" alt="Letreiro de motel em neon laranja contra um céu azul-petróleo." width="1320" height="880" decoding="async">
       </div>
     </section>
-    <section class="shell label-inner artist-discography" aria-labelledby="discography-title">
-      <div class="label-section-head">
+    <section class="artist-discography" aria-labelledby="discography-title">
+      <div class="shell label-section-head">
         <h2 id="discography-title">Discografia</h2>
         <a class="label-link" href="/trabalhos/#east-of-monday">Ver no catálogo</a>
       </div>
-      <article class="release-detail east" aria-labelledby="release-title">
+      <article class="release-detail east" data-record-set aria-labelledby="release-title">
         <div class="release-artwork">
-          <img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="Capa do EP East of Monday" loading="lazy" decoding="async">
-          <figure class="label-photo release-detail-photo">
-            <img src="/assets/artists/east-of-monday/amplificador.webp" width="960" height="640" alt="Amplificador de guitarra e cabo enrolado no piso de madeira, sob luz avermelhada." loading="lazy" decoding="async">
-          </figure>
+          <div class="disc">
+            <div class="disc-vinyl" data-vinyl aria-hidden="true">
+              <span class="disc-spin" data-spin><img class="disc-label" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="" decoding="async" draggable="false"></span>
+            </div>
+            <div class="disc-sleeve"><img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="Capa do EP East of Monday" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="disc-readout" data-readout aria-hidden="true" hidden>Arraste o disco para girar. Cada sulco é uma faixa.</p>
         </div>
         <div class="release-detail-copy">
           <p class="label-kicker">EP de estreia</p>
@@ -68,6 +73,9 @@
           <!--listen:east-of-monday-->
         </div>
       </article>
+      <figure class="label-photo release-detail-photo">
+            <img src="/assets/artists/east-of-monday/amplificador.webp" width="960" height="640" alt="Amplificador de guitarra e cabo enrolado no piso de madeira, sob luz avermelhada." loading="lazy" decoding="async">
+          </figure>
     </section>
   </main>
   <div class="label-colophon">

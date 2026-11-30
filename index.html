@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B0B0E">
+  <meta name="theme-color" content="#1A1142">
   <meta name="description" content="A Abt Sonora é um selo musical independente e estúdio autoral. Conheça People in Pictures, East of Monday e os primeiros lançamentos do catálogo.">
   <meta name="robots" content="noindex, nofollow">
   <title>Abt Sonora | Selo musical independente e estúdio autoral</title>
@@ -11,11 +11,12 @@
   <link rel="apple-touch-icon" href="/assets/identidade/apple-touch-icon.png">
   <!--seo-->
   <!--/seo-->
-  <link rel="preload" href="/assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/anybody-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/sonora.css">
   <link rel="stylesheet" href="/label.css">
   <!--player-resources-->
   <script src="/site.js" defer></script>
+  <script src="/deck.js" defer></script>
   <script src="/logo.js" type="module"></script>
 </head>
 <body class="label-site home">
@@ -36,109 +37,112 @@
     </header>
   </div>
   <main id="main">
-    <section class="label-hero" aria-labelledby="hero-title">
-      <div class="label-hero-inner shell">
-        <div class="label-hero-copy">
-          <p class="label-kicker">Selo musical independente e estúdio autoral</p>
-          <h1 id="hero-title" lang="en">Independent in spirit.<br><em>Timeless in sound.</em></h1>
+    <section class="stage" data-deck data-world="people" aria-labelledby="hero-title">
+      <div class="shell stage-inner">
+        <div class="stage-copy">
+          <h1 id="hero-title" class="lockup" lang="en"><span class="l1">Independent </span><span class="l2">in spirit. </span><span class="l3">Timeless </span><span class="l4">in sound.</span></h1>
+          <p class="stage-kind">Selo musical independente e estúdio autoral</p>
           <p class="label-lede">Entre a música alternativa, as canções que atravessam décadas e a cultura de agora.</p>
-          <div class="label-actions">
-            <a class="label-button" href="#artists">Conhecer os artistas</a>
-            <a class="label-link" href="#releases">Ver lançamentos</a>
+          <div class="crate" role="group" aria-label="Escolha um disco">
+            <a class="crate-item people" href="#deck-people" data-deck-tab="people">
+              <img src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="" decoding="async">
+              <span><strong>Pacific Days</strong><small>People in Pictures</small></span>
+            </a>
+            <a class="crate-item east" href="#deck-east" data-deck-tab="east">
+              <img src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="" decoding="async">
+              <span><strong>East of Monday</strong><small>East of Monday</small></span>
+            </a>
           </div>
         </div>
-        <picture class="label-hero-image">
-          <source media="(max-width: 800px)" srcset="/assets/identidade/vinil-poster-mobile.webp" width="720" height="809">
-          <img src="/assets/identidade/vinil-poster.webp" width="1872" height="780" alt="Close de um disco de vinil, com sulcos iluminados e rótulo vermelho." fetchpriority="high" decoding="async">
-        </picture>
+        <div class="deck" id="releases">
+          <h2 class="visually-hidden">Lançamentos em destaque</h2>
+          <article class="deck-panel people" id="deck-people" data-deck-panel="people" data-record-set aria-labelledby="deck-people-title">
+            <div class="disc">
+              <div class="disc-vinyl" data-vinyl aria-hidden="true">
+                <span class="disc-spin" data-spin><img class="disc-label" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="" decoding="async" draggable="false"></span>
+              </div>
+              <a class="disc-sleeve" href="/trabalhos/#pacific-days">
+                <img src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="Capa de Pacific Days" decoding="async">
+              </a>
+            </div>
+            <p class="disc-readout" data-readout aria-hidden="true" hidden>Arraste o disco para girar. Cada sulco é uma faixa.</p>
+            <div class="deck-info">
+              <div class="deck-story">
+                <h3 id="deck-people-title">Pacific Days</h3>
+                <p class="release-credit">Álbum de estreia de <a href="/artists/people-in-pictures/">People in Pictures</a></p>
+                <p>Indie costeiro e dream pop em canções sobre o verão, a distância e o que fica.</p>
+                <!--listen:people-in-pictures-->
+              </div>
+              <!--tracklist:pacific-days-->
+            </div>
+          </article>
+          <article class="deck-panel east" id="deck-east" data-deck-panel="east" data-record-set aria-labelledby="deck-east-title">
+            <div class="disc">
+              <div class="disc-vinyl" data-vinyl aria-hidden="true">
+                <span class="disc-spin" data-spin><img class="disc-label" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="" decoding="async" draggable="false"></span>
+              </div>
+              <a class="disc-sleeve" href="/trabalhos/#east-of-monday">
+                <img src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="Capa do EP East of Monday" decoding="async">
+              </a>
+            </div>
+            <p class="disc-readout" data-readout aria-hidden="true" hidden>Arraste o disco para girar. Cada sulco é uma faixa.</p>
+            <div class="deck-info">
+              <div class="deck-story">
+                <h3 id="deck-east-title">East of Monday</h3>
+                <p class="release-credit">EP de estreia de <a href="/artists/east-of-monday/">East of Monday</a></p>
+                <p>Cinco faixas que juntam os refrões do heartland rock ao impulso do indie rock.</p>
+                <!--listen:east-of-monday-->
+              </div>
+              <!--tracklist:east-of-monday-->
+            </div>
+          </article>
+          <a class="label-link deck-all" href="/trabalhos/">Ver catálogo</a>
+        </div>
       </div>
     </section>
-    <section class="label-section shell" id="artists" aria-labelledby="artists-title">
-      <div class="label-section-head">
+    <section class="artists" id="artists" aria-labelledby="artists-title">
+      <div class="shell artists-head">
         <h2 id="artists-title">Artistas</h2>
       </div>
-      <div class="artist-index">
-        <article class="artist-entry people">
-          <div class="artist-visual">
-            <img class="artist-editorial" src="/assets/artists/people-in-pictures/editorial.webp" alt="" width="1320" height="880" loading="lazy" decoding="async">
-            <img class="artist-wordmark" src="/assets/artists/people-in-pictures/logo.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
-          </div>
-          <div class="artist-entry-text">
-            <figure class="label-photo artist-detail-photo">
-              <img src="/assets/artists/people-in-pictures/pranchas-na-costa.webp" width="960" height="640" alt="Pranchas de surfe apoiadas em um carro antigo, com o Pacífico ao fundo." loading="lazy" decoding="async">
-            </figure>
-            <p class="label-kicker">Indie costeiro · Dream pop</p>
-            <h3 class="visually-hidden">People in Pictures</h3>
+      <div class="posters">
+        <article class="poster people">
+          <img class="artist-editorial" src="/assets/artists/people-in-pictures/editorial.webp" alt="" width="1320" height="880" loading="lazy" decoding="async">
+          <img class="poster-snapshot" src="/assets/artists/people-in-pictures/pranchas-na-costa.webp" width="960" height="640" alt="Pranchas de surfe apoiadas em um carro antigo, com o Pacífico ao fundo." loading="lazy" decoding="async">
+          <div class="poster-body">
+            <h3><span class="visually-hidden">People in Pictures</span><img class="artist-wordmark" src="/assets/artists/people-in-pictures/logo.webp" alt="" width="720" height="480" loading="lazy" decoding="async"></h3>
+            <ul class="genres" aria-label="Gêneros"><li>Indie costeiro</li><li>Dream pop</li></ul>
             <p>Melodias solares e guitarras enevoadas. Canções sobre o verão, a estrada e as lembranças que a gente traz de volta.</p>
-            <a class="label-link" href="/artists/people-in-pictures/" aria-label="Conhecer People in Pictures">Conhecer a banda</a>
+            <a class="label-button poster-link" href="/artists/people-in-pictures/" aria-label="Conhecer People in Pictures">Conhecer a banda</a>
           </div>
         </article>
-        <article class="artist-entry east">
-          <div class="artist-visual">
-            <img class="artist-editorial" src="/assets/artists/east-of-monday/editorial.webp" alt="" width="1320" height="880" loading="lazy" decoding="async">
-            <img class="artist-wordmark" src="/assets/artists/east-of-monday/logo.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
-          </div>
-          <div class="artist-entry-text">
-            <figure class="label-photo artist-detail-photo">
-              <img src="/assets/artists/east-of-monday/amplificador.webp" width="960" height="640" alt="Amplificador de guitarra e cabo enrolado no piso de madeira, sob luz avermelhada." loading="lazy" decoding="async">
-            </figure>
-            <p class="label-kicker">Indie rock melódico · Rock alternativo</p>
-            <h3 class="visually-hidden">East of Monday</h3>
+        <article class="poster east">
+          <img class="artist-editorial" src="/assets/artists/east-of-monday/editorial.webp" alt="" width="1320" height="880" loading="lazy" decoding="async">
+          <img class="poster-snapshot" src="/assets/artists/east-of-monday/amplificador.webp" width="960" height="640" alt="Amplificador de guitarra e cabo enrolado no piso de madeira, sob luz avermelhada." loading="lazy" decoding="async">
+          <div class="poster-body">
+            <h3><span class="visually-hidden">East of Monday</span><img class="artist-wordmark" src="/assets/artists/east-of-monday/logo.webp" alt="" width="720" height="480" loading="lazy" decoding="async"></h3>
+            <ul class="genres" aria-label="Gêneros"><li>Indie rock melódico</li><li>Rock alternativo</li></ul>
             <p>Guitarras expressivas, bateria inquieta e refrões que dão vontade de cantar junto.</p>
-            <a class="label-link" href="/artists/east-of-monday/" aria-label="Conhecer East of Monday">Conhecer a banda</a>
+            <a class="label-button poster-link" href="/artists/east-of-monday/" aria-label="Conhecer East of Monday">Conhecer a banda</a>
           </div>
         </article>
       </div>
     </section>
-    <section class="label-section release-home" id="releases" aria-labelledby="releases-title">
+    <section class="label-listening" id="listen" aria-labelledby="listen-title">
       <div class="shell">
-        <div class="label-section-head">
-          <h2 id="releases-title">Lançamentos em destaque</h2>
-          <a class="label-link" href="/trabalhos/">Ver catálogo</a>
-        </div>
-        <div class="release-index">
-          <article class="release-entry people">
-            <a class="release-sleeve" href="/trabalhos/#pacific-days" aria-labelledby="featured-pacific">
-              <img class="release-cover" src="/assets/artists/people-in-pictures/pacific-days.webp" width="960" height="960" alt="" loading="lazy" decoding="async">
-              <span class="label-kicker">Álbum de estreia</span>
-              <h3 id="featured-pacific">Pacific Days</h3>
-            </a>
-            <p class="release-credit"><a href="/artists/people-in-pictures/">People in Pictures</a></p>
-            <p>Indie costeiro e dream pop em canções sobre o verão, a distância e o que fica.</p>
-            <!--listen:people-in-pictures-->
-          </article>
-          <article class="release-entry east">
-            <a class="release-sleeve" href="/trabalhos/#east-of-monday" aria-labelledby="featured-monday">
-              <img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="" loading="lazy" decoding="async">
-              <span class="label-kicker">EP de estreia</span>
-              <h3 id="featured-monday">East of Monday</h3>
-            </a>
-            <p class="release-credit"><a href="/artists/east-of-monday/">East of Monday</a></p>
-            <p>Cinco faixas que juntam os refrões do heartland rock ao impulso do indie rock.</p>
-            <!--listen:east-of-monday-->
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="label-section label-listening" id="listen" aria-labelledby="listen-title">
-      <div class="shell">
-        <div class="label-section-head">
-          <h2 id="listen-title">Ouvir</h2>
-        </div>
+        <h2 id="listen-title">Ouvir</h2>
         <!--label-player-->
       </div>
     </section>
-    <section class="label-philosophy" aria-labelledby="philosophy-title">
-      <div class="shell philosophy-inner">
-        <div class="philosophy-copy">
-          <p class="label-kicker">Nossa filosofia</p>
-          <h2 id="philosophy-title">Música que vale descobrir.<br><em>Discos que vale guardar.</em></h2>
-          <p>Acreditamos que música boa não tem prazo de validade. Ouvimos o passado com atenção, fazemos discos no presente e mantemos os ouvidos abertos para o que vem depois. Escolhemos pelo caráter das canções e pelo que elas fazem sentir.</p>
-          <a class="label-link" href="/estudio/">Conhecer o selo</a>
-        </div>
-        <figure class="label-photo philosophy-photo">
+    <section class="manifesto" aria-labelledby="philosophy-title">
+      <div class="shell manifesto-inner">
+        <h2 id="philosophy-title"><span class="wide">Música que vale descobrir.</span> <span class="tall">Discos que vale guardar.</span></h2>
+        <figure class="manifesto-photo">
           <img src="/assets/identidade/capas-de-vinil.webp" width="1080" height="720" alt="Capas de papel gastas, com a borda de um vinil entre elas." loading="lazy" decoding="async">
         </figure>
+        <div class="manifesto-copy">
+          <p>Acreditamos que música boa não tem prazo de validade. Ouvimos o passado com atenção, fazemos discos no presente e mantemos os ouvidos abertos para o que vem depois. Escolhemos pelo caráter das canções e pelo que elas fazem sentir.</p>
+          <a class="label-button" href="/estudio/">Conhecer o selo</a>
+        </div>
       </div>
     </section>
   </main>
