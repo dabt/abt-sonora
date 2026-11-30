@@ -20,7 +20,7 @@
   --heading: Anybody, Archivo, Arial, sans-serif;
   --gutter: clamp(1.25rem, 4.5vw, 5rem);
   --space: clamp(4rem, 8vw, 8.5rem);
-  --wave: clamp(4.25rem, 9vw, 9rem);
+  --head: 5.25rem;
   color-scheme: dark;
   color: var(--cream);
   background: var(--night);
@@ -42,20 +42,19 @@
 .east { --world: #8c271c; --world-deep: #631a14; --world-ink: #f7e4bf; --world-pop: #efae34; }
 
 /* Cabeçalho */
-.label-masthead { position: relative; z-index: 3; background: var(--night-deep); }
-/* O cabeçalho e o rodapé, onde a logo mora, se desfazem nas ondas dela.
-   A onda avança sobre a seção vizinha, que aparece por baixo como a camada da frente. */
-.label-masthead::after, .label-colophon::before {
+/* Sem faixa própria: o cabeçalho repousa sobre a primeira seção, e a cor ou a foto dela vai até o topo. */
+.label-masthead { position: absolute; z-index: 3; inset: 0 0 auto; }
+/* Sombreado sem borda, para a logo e o menu continuarem legíveis. */
+.label-masthead::before {
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: var(--wave);
-  background: url('/assets/identidade/onda-transicao.svg') 0 0 / 100% 100% no-repeat;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(rgb(9 5 26 / .55), rgb(9 5 26 / .25) 48%, transparent);
   content: '';
   pointer-events: none;
 }
-.label-masthead::after { top: calc(100% - 1px); }
-.label-site .header { position: relative; min-height: 5.25rem; }
+.label-site .header { position: relative; min-height: var(--head); }
 .label-site .brand { width: clamp(13rem, 22vw, 19rem); }
 .label-site .header nav { gap: clamp(.15rem, .8vw, .7rem); }
 .label-site .header nav > a {
@@ -123,7 +122,7 @@
   grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
   align-items: start;
   gap: clamp(2rem, 5vw, 5.5rem);
-  padding-block: calc(var(--wave) * .8 + .5rem) clamp(2.5rem, 5vw, 5rem);
+  padding-block: calc(var(--head) + 1.75rem) clamp(2.5rem, 5vw, 5rem);
 }
 .stage-copy { container-type: inline-size; }
 
@@ -161,7 +160,7 @@
 /* O disco */
 .disc { position: relative; aspect-ratio: 1.56; }
 /* Em telas baixas o disco encolhe para as faixas continuarem à vista. */
-.stage .disc { width: min(100%, max(30rem, (100svh - 23rem) * 1.56)); margin-inline: auto; }
+.stage .disc { width: min(100%, max(30rem, (100svh - 22rem) * 1.56)); margin-inline: auto; }
 .disc-sleeve {
   position: absolute;
   z-index: 1;
@@ -333,7 +332,7 @@
 .manifesto .label-button { --button-bg: var(--night); --button-ink: var(--cream); --button-hover: var(--violet); }
 
 /* ---------- Páginas internas ---------- */
-.label-page-head { container-type: inline-size; padding-block: calc(var(--wave) * .85 + .75rem) clamp(2rem, 4vw, 3.5rem); }
+.label-page-head { container-type: inline-size; padding-block: calc(var(--head) + clamp(2rem, 4vw, 3.5rem)) clamp(2rem, 4vw, 3.5rem); }
 .label-site .label-page-head h1 { font-size: clamp(2.2rem, 13cqi, 11rem); font-stretch: 100%; line-height: .86; }
 .catalogue-page .label-page-head h1 { font-stretch: 96%; }
 .label-page-head .label-lede { margin-top: 1.4rem; }
@@ -373,7 +372,7 @@
   background: linear-gradient(90deg, var(--world-deep) 4%, color-mix(in srgb, var(--world-deep) 80%, transparent) 40%, transparent 74%),
     linear-gradient(0deg, color-mix(in srgb, var(--world-deep) 80%, transparent), transparent 55%);
 }
-.artist-hero-inner { display: flex; min-height: clamp(36rem, 82svh, 50rem); align-items: flex-end; padding-block: calc(var(--wave) + .5rem) clamp(2.5rem, 5vw, 5rem); }
+.artist-hero-inner { display: flex; min-height: clamp(36rem, 82svh, 50rem); align-items: flex-end; padding-block: calc(var(--head) + 1.75rem) clamp(2.5rem, 5vw, 5rem); }
 .artist-hero-inner > div { display: grid; justify-items: start; gap: 1.1rem; max-width: 40rem; }
 .artist-hero h1 { margin: 0; }
 .artist-hero .artist-wordmark { width: min(100%, 36rem); }
@@ -409,15 +408,9 @@
 
 .label-inner.label-page-head { min-height: 55vh; align-content: center; }
 
-.manifesto { padding-bottom: calc(var(--space) + var(--wave) * .6); }
-.catalogue-page > .release-detail:last-child { padding-bottom: calc(var(--wave) * 1.4); }
-.label-about-contact { padding-bottom: calc(var(--space) + var(--wave) * .5); }
-.label-inner.label-page-head { padding-bottom: calc(var(--wave) + 2rem); }
-
 /* ---------- Rodapé ---------- */
-.label-colophon { position: relative; background: var(--night-deep); }
-.label-colophon::before { z-index: 2; bottom: calc(100% - 1px); scale: 1 -1; }
-.label-footer { padding-block: clamp(1.5rem, 3vw, 3rem) 1.35rem; }
+.label-colophon { background: var(--night-deep); }
+.label-footer { padding-block: clamp(3rem, 6vw, 5.5rem) 1.35rem; }
 .label-footer-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem 3rem; }
 .footer-brand { grid-row: span 2; width: min(100%, 34rem); }
 .footer-brand img { width: 100%; }
@@ -436,7 +429,9 @@
 }
 
 @media (max-width: 870px) {
-  .label-site .header .brand { width: clamp(12rem, 52vw, 17rem); }
+  /* Sem JavaScript o menu fica aberto e alto, então o cabeçalho não pode cobrir a página. */
+  .label-masthead:has(.header:not(.menu-ready)) { position: relative; background: var(--night-deep); }
+  .label-site .header .brand { width: clamp(9.5rem, 50vw, 17rem); }
   .label-site .header.menu-ready nav { gap: .3rem; background: var(--night-deep); border: 2px solid var(--cream); border-radius: 1rem; }
   .label-site .header nav > .label-listen-link { margin: .5rem 0 0; }
   .label-site .menu-toggle { border-radius: 99rem; }

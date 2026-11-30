@@ -20,7 +20,7 @@ A prévia local abre em http://127.0.0.1:4322/. O build estático sai em `dist/`
 - `estudio/index.html` apresenta a filosofia do selo e o contato.
 - `artists/` contém as páginas individuais.
 - `label.css` aplica a direção "o disco é o índice". A base de cor vem do espectro da logo, cada banda tem o próprio ambiente e os títulos usam a fonte Anybody (OFL, via Fontsource), variando a largura. O site usa português, com apenas a assinatura do hero em inglês. As larguras e os tamanhos das quatro linhas do hero (`.lockup`) foram ajustados juntos; ao mudar o texto, ajuste os dois.
-- `assets/identidade/onda-transicao.svg` leva as ondas da logo para a saída do cabeçalho e a chegada do rodapé (espelhada). A parte transparente deixa a seção vizinha aparecer, por isso a primeira e a última seção de cada página têm um respiro com base em `--wave`.
+- O cabeçalho não tem fundo próprio: ele repousa sobre a primeira seção de cada página, com um sombreado leve. Uma nova página precisa reservar `--head` no topo da primeira seção.
 - `deck.js` transforma cada lista de faixas em sulcos no vinil, permite girar o disco arrastando e alterna os discos na home. Não reproduz nem simula áudio. Sem JavaScript, os dois discos e as listas continuam visíveis.
 - `scripts/label.mjs` prepara os links da seção Ouvir e preenche a marcação da vitrola em `scripts/player-template.html`. `player.js` e `player.css` são os arquivos originais do componente.
 - As coleções antigas, demos e estudos continuam no repositório. O build do selo publica apenas as páginas e os recursos do novo catálogo.

@@ -30,7 +30,6 @@ const resources = new Set([
   '/assets/identidade/assinatura-principal.webp',
   '/assets/identidade/vinil-poster.webp', '/assets/identidade/vinil-poster-mobile.webp',
   '/assets/identidade/capas-de-vinil.webp',
-  '/assets/identidade/onda-transicao.svg',
   '/assets/identidade/mesa.webp',
 ]);
 
