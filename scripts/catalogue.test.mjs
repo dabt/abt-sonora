@@ -82,6 +82,8 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.doesNotMatch(html, /data-record-player|player\.js|<audio|escutas\//);
   assert.doesNotMatch(html, /<!--(?:label-player|label-mini|listen:)/);
   assert.match(html, /Quero ser avisado/);
+  assert.equal((html.match(/Em breve no Spotify e na Apple Music/g) || []).length, 2);
+  assert.match(html, /chegam em breve ao Spotify e à Apple Music/);
   assert.doesNotMatch(html, /label-listen-link/);
 });
 

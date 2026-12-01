@@ -230,6 +230,25 @@
 .label-site .deck-story h3 { font-size: clamp(1.9rem, 6cqi, 2.9rem); font-stretch: 76%; }
 .release-credit { margin-block: .55rem .75rem; font-weight: 700; }
 .release-credit a { text-decoration: underline; text-underline-offset: .2em; }
+/* Aviso de lançamento nas plataformas: um selo discreto, sem logotipos. */
+.release-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  width: fit-content;
+  margin-top: .9rem;
+  padding: .3rem .85rem .3rem .65rem;
+  border: 1.5px solid color-mix(in srgb, var(--world-pop) 70%, transparent);
+  border-radius: 99rem;
+  color: var(--world-pop);
+  font-family: var(--heading);
+  font-size: .85rem;
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.stage .release-soon { font-size: .76rem; font-stretch: 96%; border-radius: .9rem; }
+.release-soon::before { width: .5rem; height: .5rem; flex: none; border-radius: 50%; background: currentColor; content: ''; }
 
 .tracklist { margin: 0; padding: 0; list-style: none; counter-reset: track; font-variant-numeric: tabular-nums; }
 .tracklist li {

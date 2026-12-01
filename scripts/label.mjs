@@ -4,6 +4,7 @@ import { escapeHtml } from './catalogue.mjs';
 const root = new URL('../', import.meta.url);
 // Sem serviço de newsletter, o aviso de lançamento é um e-mail com assunto pronto.
 export const NOTIFY_HREF = 'mailto:contato@abt.dev.br?subject=Quero%20ser%20avisado%20dos%20lan%C3%A7amentos';
+export const STREAMING_SOON = 'Em breve no Spotify e na Apple Music';
 export const pages = [
   { file: 'index.html', path: '/', name: 'Abt Sonora' },
   { file: 'lancamentos/index.html', path: '/lancamentos/', name: 'Lançamentos', type: 'CollectionPage' },
@@ -79,9 +80,11 @@ export async function renderLabel(html, tracks, base = root) {
     return `${indent}<ol class="tracklist" aria-label="${escapeHtml(release.tracklistLabel)}">\n${items}\n${indent}</ol>`;
   });
 
-  html = html.replace(/^[ \t]*<!--listen:([a-z-]+)-->\n/gm, (line, artist) => {
-    if (!tracks.some(track => track.artistSlug === artist)) return '';
-    return line.replace(/<!--.*-->/, '<a class="label-link" href="/#vitrola">Ouvir na Abt Sonora</a>');
+  // Os discos ainda não estão nas plataformas: o aviso é texto, sem links nem logotipos das marcas.
+  html = html.replace(/^([ \t]*)<!--listen:([a-z-]+)-->\n/gm, (line, indent, artist) => {
+    const soon = `${indent}<p class="release-soon">${STREAMING_SOON}</p>\n`;
+    if (!tracks.some(track => track.artistSlug === artist)) return soon;
+    return soon + line.replace(/<!--.*-->/, '<a class="label-link" href="/#vitrola">Ouvir na Abt Sonora</a>');
   });
 
   // Sem faixas, "Ouvir" deixa de ser o destaque do menu: o botão laranja não pode levar a uma espera.
@@ -92,7 +95,7 @@ export async function renderLabel(html, tracks, base = root) {
     return html
       .replace(/^.*<!--(?:player-resources|label-mini)-->\n/gm, '')
       .replace('<!--label-player-->', () => `<div class="listen-empty" id="vitrola">
-          <p>As primeiras faixas de Pacific Days e East of Monday ainda não estão disponíveis para escuta. Mande um e-mail e avisamos quando saírem.</p>
+          <p>Pacific Days e East of Monday chegam em breve ao Spotify e à Apple Music. Mande um e-mail e avisamos quando saírem.</p>
           <a class="label-button" href="${NOTIFY_HREF}">Quero ser avisado</a>
         </div>`);
   }
