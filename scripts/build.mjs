@@ -12,8 +12,8 @@ const output = new Map();
 for (const page of pages) {
   const source = await readFile(new URL(page.file, root), 'utf8');
   const html = await renderLabel(source, tracks);
-  const artistImage = html.match(/<img class="artist-editorial" src="([^"]+)" alt="([^"]+)" width="(\d+)" height="(\d+)"/);
-  const image = artistImage && page.path?.startsWith('/artists/')
+  const artistImage = html.match(/<img class="artist-editorial" src="([^"]+)"[^>]*? alt="([^"]+)" width="(\d+)" height="(\d+)"/);
+  const image = artistImage && page.path?.startsWith('/artistas/')
     ? { path: artistImage[1], alt: artistImage[2], width: Number(artistImage[3]), height: Number(artistImage[4]) }
     : undefined;
   output.set(page.file, applySeo(html, { ...seo, page: page.path ? { ...page, image } : undefined }));
@@ -30,11 +30,14 @@ const resources = new Set([
   '/assets/identidade/assinatura-principal.webp',
   '/assets/identidade/vinil-poster.webp', '/assets/identidade/vinil-poster-mobile.webp',
   '/assets/identidade/capas-de-vinil.webp',
-  '/assets/identidade/mesa.webp',
+  '/assets/identidade/mesa.webp', '/assets/identidade/mesa-800.webp',
 ]);
 
 for (const html of output.values()) {
   for (const [, path] of html.matchAll(/\b(?:src|href)="(\/assets\/artists\/[^"]+)"/g)) resources.add(path);
+  for (const [, list] of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+    for (const candidate of list.split(',')) resources.add(candidate.trim().split(/\s+/)[0]);
+  }
 }
 if (tracks.length) {
   resources.add('/player.css');

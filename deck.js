@@ -36,12 +36,15 @@
 
     const hint = readout.textContent;
     const titles = items.map(item => item.textContent.trim());
+    // Sem o link da vitrola, escolher uma faixa não toca nada; o leitor diz isso em vez de prometer o play.
+    const playable = Boolean(set.querySelector('a[href="/#vitrola"]'));
     let pinned = -1;
 
     function show(index) {
       bands.forEach((band, position) => band.classList.toggle('is-lit', position === index));
       items.forEach((item, position) => item.classList.toggle('is-lit', position === index));
-      readout.textContent = index < 0 ? hint : `Faixa ${index + 1}: ${titles[index]}`;
+      const note = index === pinned && !playable ? ' · prévia em breve' : '';
+      readout.textContent = index < 0 ? hint : `Faixa ${index + 1}: ${titles[index]}${note}`;
     }
 
     function pin(index) {

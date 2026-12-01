@@ -81,6 +81,8 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.match(html, /id="vitrola"/);
   assert.doesNotMatch(html, /data-record-player|player\.js|<audio|escutas\//);
   assert.doesNotMatch(html, /<!--(?:label-player|label-mini|listen:)/);
+  assert.match(html, /Quero ser avisado/);
+  assert.doesNotMatch(html, /label-listen-link/);
 });
 
 test('áudio disponível chega à vitrola na ordem dos lançamentos e habilita os links de escuta', async t => {
@@ -109,6 +111,7 @@ test('áudio disponível chega à vitrola na ordem dos lançamentos e habilita o
   assert.equal((html.match(/data-record-track=/g) || []).length, 4);
   assert.equal((html.match(/Ouvir na Abt Sonora/g) || []).length, 2);
   assert.doesNotMatch(html, /\{\{|escutas\/|listen-empty/);
+  assert.match(html, /class="label-listen-link"/);
 });
 
 test('configuração preserva prévias protegidas e usa a origem canônica de produção', () => {

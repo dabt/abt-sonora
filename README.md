@@ -16,9 +16,10 @@ npm run build
 A prévia local abre em http://127.0.0.1:4322/. O build estático sai em `dist/` e usa a configuração de hospedagem de `vercel.json`.
 
 - `index.html` apresenta o selo, os artistas, os lançamentos e a seção Ouvir.
-- `trabalhos/index.html` reúne os lançamentos e suas faixas confirmadas.
-- `estudio/index.html` apresenta a filosofia do selo e o contato.
-- `artists/` contém as páginas individuais.
+- `lancamentos/index.html` reúne os lançamentos e suas faixas confirmadas.
+- `selo/index.html` apresenta a filosofia do selo e o contato.
+- `artistas/` contém as páginas individuais. As imagens continuam em `assets/artists/`.
+- Os endereços antigos `/trabalhos/`, `/estudio/` e `/artists/` redirecionam para os novos, em `vercel.json` e na prévia local.
 - `label.css` aplica a direção "o disco é o índice". A base de cor vem do espectro da logo, cada banda tem o próprio ambiente e os títulos usam a fonte Anybody (OFL, via Fontsource), variando a largura. O site usa português, com apenas a assinatura do hero em inglês. As larguras e os tamanhos das quatro linhas do hero (`.lockup`) foram ajustados juntos; ao mudar o texto, ajuste os dois.
 - O cabeçalho não tem fundo próprio: ele repousa sobre a primeira seção de cada página, com um sombreado leve. Uma nova página precisa reservar `--head` no topo da primeira seção.
 - `deck.js` transforma cada lista de faixas em sulcos no vinil, permite girar o disco arrastando e alterna os discos na home. Não reproduz nem simula áudio. Sem JavaScript, os dois discos e as listas continuam visíveis.
@@ -27,7 +28,7 @@ A prévia local abre em http://127.0.0.1:4322/. O build estático sai em `dist/`
 
 ## Áudio do catálogo
 
-A seção Ouvir apresenta um aviso enquanto nenhuma faixa tem os arquivos de reprodução. Para incorporar uma faixa autorizada, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par na pasta `audio/` do artista. Por exemplo, `pacific-days.mp3` e `pacific-days.m4a` em `assets/artists/people-in-pictures/audio/`. As listas em `scripts/label.mjs` definem a ordem das faixas no site e na vitrola, que carrega áudio sob demanda.
+Enquanto nenhuma faixa tem os arquivos de reprodução, a seção Ouvir mostra um aviso com o botão "Quero ser avisado" (um e-mail com assunto pronto, definido em `NOTIFY_HREF` em `scripts/label.mjs`), "Ouvir" aparece no menu como um link comum, sem o destaque laranja, e escolher uma faixa no disco mostra "prévia em breve". Para incorporar uma faixa autorizada, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par na pasta `audio/` do artista. Por exemplo, `pacific-days.mp3` e `pacific-days.m4a` em `assets/artists/people-in-pictures/audio/`. As listas em `scripts/label.mjs` definem a ordem das faixas no site e na vitrola, que carrega áudio sob demanda.
 
 ## SEO
 

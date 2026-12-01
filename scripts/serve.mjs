@@ -20,6 +20,13 @@ createServer(async (req,res) => {
       res.writeHead(308, { Location: '/' + requestUrl.search + '#listen' });
       return res.end();
     }
+    // Endereços antigos das páginas, mantidos para links já compartilhados.
+    const moved = /^\/(trabalhos|estudio|artists)(\/.*)?$/.exec(path);
+    if (moved) {
+      const target = { trabalhos: '/lancamentos', estudio: '/selo', artists: '/artistas' }[moved[1]];
+      res.writeHead(308, { Location: target + (moved[2] || '/') + requestUrl.search });
+      return res.end();
+    }
     function redirect(canonical) {
       const encoded = canonical.split('/').map(encodeURIComponent).join('/');
       res.writeHead(308, { Location: encoded + requestUrl.search });

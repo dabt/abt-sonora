@@ -27,10 +27,9 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <span aria-hidden="true">+</span></button>
       <nav id="menu" aria-label="Navegação principal">
-        <a href="/">Início</a>
         <a href="/#artists" aria-current="true">Artistas</a>
-        <a href="/trabalhos/">Lançamentos</a>
-        <a href="/estudio/">O selo</a>
+        <a href="/lancamentos/">Lançamentos</a>
+        <a href="/selo/">O selo</a>
         <a class="label-listen-link" href="/#listen">Ouvir</a>
       </nav>
     </header>
@@ -42,18 +41,18 @@
           <a class="label-link" href="/#artists">Todos os artistas</a>
           <h1 id="artist-title">
             <span class="visually-hidden">East of Monday</span>
-            <img class="artist-wordmark" src="/assets/artists/east-of-monday/logo.webp" alt="" width="720" height="480" decoding="async">
+            <img class="artist-wordmark" src="/assets/artists/east-of-monday/logo.webp" alt="" width="720" height="480" fetchpriority="high">
           </h1>
           <ul class="genres" aria-label="Gêneros"><li>Indie rock melódico</li><li>Rock alternativo</li><li>Heartland rock</li><li>Rock contemporâneo</li></ul>
           <p class="label-lede">East of Monday faz rock alternativo melódico com influência do heartland rock. Riffs expressivos, bateria enérgica e vocais de personalidade desembocam em refrões para cantar alto.</p>
         </div>
-        <img class="artist-editorial" src="/assets/artists/east-of-monday/editorial.webp" alt="Letreiro de motel em neon laranja contra um céu azul-petróleo." width="1320" height="880" decoding="async">
+        <img class="artist-editorial" src="/assets/artists/east-of-monday/editorial.webp" srcset="/assets/artists/east-of-monday/editorial-768.webp 768w, /assets/artists/east-of-monday/editorial.webp 1320w" sizes="100vw" fetchpriority="high" alt="Letreiro de motel em neon laranja contra um céu azul-petróleo." width="1320" height="880">
       </div>
     </section>
     <section class="artist-discography" aria-labelledby="discography-title">
       <div class="shell label-section-head">
         <h2 id="discography-title">Discografia</h2>
-        <a class="label-link" href="/trabalhos/#east-of-monday">Ver no catálogo</a>
+        <a class="label-link" href="/lancamentos/#east-of-monday">Ver em Lançamentos</a>
       </div>
       <article class="release-detail east" data-record-set aria-labelledby="release-title">
         <div class="release-artwork">
@@ -63,7 +62,7 @@
             </div>
             <div class="disc-sleeve"><img class="release-cover" src="/assets/artists/east-of-monday/east-of-monday.webp" width="960" height="960" alt="Capa do EP East of Monday" loading="lazy" decoding="async"></div>
           </div>
-          <p class="disc-readout" data-readout aria-hidden="true" hidden>Arraste o disco para girar. Cada sulco é uma faixa.</p>
+          <p class="disc-readout" data-readout aria-hidden="true" hidden>Cada sulco é uma faixa. Escolha uma ou gire o disco.</p>
         </div>
         <div class="release-detail-copy">
           <p class="label-kicker">EP de estreia</p>
@@ -86,8 +85,8 @@
         </a>
         <nav class="label-footer-nav" aria-label="Rodapé">
           <a href="/#artists">Artistas</a>
-          <a href="/trabalhos/">Lançamentos</a>
-          <a href="/estudio/">O selo</a>
+          <a href="/lancamentos/">Lançamentos</a>
+          <a href="/selo/">O selo</a>
           <a href="/#listen">Ouvir</a>
         </nav>
         <a class="label-contact" href="mailto:contato@abt.dev.br">contato@abt.dev.br</a>

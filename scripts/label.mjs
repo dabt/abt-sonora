@@ -2,12 +2,14 @@ import { readFile, stat } from 'node:fs/promises';
 import { escapeHtml } from './catalogue.mjs';
 
 const root = new URL('../', import.meta.url);
+// Sem serviço de newsletter, o aviso de lançamento é um e-mail com assunto pronto.
+export const NOTIFY_HREF = 'mailto:contato@abt.dev.br?subject=Quero%20ser%20avisado%20dos%20lan%C3%A7amentos';
 export const pages = [
   { file: 'index.html', path: '/', name: 'Abt Sonora' },
-  { file: 'trabalhos/index.html', path: '/trabalhos/', name: 'Lançamentos', type: 'CollectionPage' },
-  { file: 'estudio/index.html', path: '/estudio/', name: 'O selo', type: 'AboutPage' },
-  { file: 'artists/people-in-pictures/index.html', path: '/artists/people-in-pictures/', name: 'People in Pictures' },
-  { file: 'artists/east-of-monday/index.html', path: '/artists/east-of-monday/', name: 'East of Monday' },
+  { file: 'lancamentos/index.html', path: '/lancamentos/', name: 'Lançamentos', type: 'CollectionPage' },
+  { file: 'selo/index.html', path: '/selo/', name: 'O selo', type: 'AboutPage' },
+  { file: 'artistas/people-in-pictures/index.html', path: '/artistas/people-in-pictures/', name: 'People in Pictures' },
+  { file: 'artistas/east-of-monday/index.html', path: '/artistas/east-of-monday/', name: 'East of Monday' },
   { file: '404.html' },
 ];
 
@@ -82,11 +84,17 @@ export async function renderLabel(html, tracks, base = root) {
     return line.replace(/<!--.*-->/, '<a class="label-link" href="/#vitrola">Ouvir na Abt Sonora</a>');
   });
 
+  // Sem faixas, "Ouvir" deixa de ser o destaque do menu: o botão laranja não pode levar a uma espera.
+  if (!tracks.length) html = html.replace(' class="label-listen-link"', '');
+
   if (!html.includes('<!--label-player-->')) return html;
   if (!tracks.length) {
     return html
       .replace(/^.*<!--(?:player-resources|label-mini)-->\n/gm, '')
-      .replace('<!--label-player-->', '<p class="listen-empty" id="vitrola">As faixas do catálogo estarão aqui quando estiverem disponíveis para escuta.</p>');
+      .replace('<!--label-player-->', () => `<div class="listen-empty" id="vitrola">
+          <p>As primeiras faixas de Pacific Days e East of Monday ainda não estão disponíveis para escuta. Mande um e-mail e avisamos quando saírem.</p>
+          <a class="label-button" href="${NOTIFY_HREF}">Quero ser avisado</a>
+        </div>`);
   }
 
   const template = await readFile(new URL('scripts/player-template.html', base), 'utf8');
