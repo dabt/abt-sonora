@@ -58,7 +58,7 @@ function structuredData(origin, page, image) {
         height: 180,
       },
       description: 'Selo musical independente e estúdio autoral dedicado ao desenvolvimento de artistas e à produção de discos próprios.',
-      parentOrganization: { '@type': 'Organization', name: 'Abt Tecnologia', url: 'https://abt.dev.br/' },
+      parentOrganization: { '@type': 'Organization', name: 'Abt Tecnologia', url: 'https://tech.abt.dev.br/' },
     }, {
       '@type': 'WebSite',
       '@id': websiteId,
