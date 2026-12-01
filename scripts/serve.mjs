@@ -12,19 +12,27 @@ const types = {
   '.webp':'image/webp', '.avif':'image/avif', '.mp4':'video/mp4', '.webm':'video/webm', '.mp3':'audio/mpeg', '.m4a':'audio/mp4', '.wav':'audio/wav', '.ogg':'audio/ogg', '.json':'application/json'
 };
 const port = Number(process.env.PORT || 4322);
+// Os redirecionamentos vêm do vercel.json, para a prévia e a produção não divergirem.
+// Só o formato usado lá é aceito: um caminho fixo, com ou sem "/:path*" no fim.
+const redirects = JSON.parse(await readFile(new URL('vercel.json', rootUrl), 'utf8')).redirects.map(({ source, destination }) => {
+  const wildcard = source.endsWith('/:path*');
+  const prefix = wildcard ? source.slice(0, -'/:path*'.length) : source;
+  if (/[:*(]/.test(prefix)) throw new Error(`Redirecionamento não suportado na prévia: ${source}`);
+  return {
+    match: new RegExp(`^${prefix.replace(/[.+?^${}()|[\]\\]/g, '\\$&')}${wildcard ? '(?:/(.*))?' : '/?'}$`),
+    target: rest => destination.endsWith('/:path*') ? destination.replace(/:path\*$/, rest ?? '') : destination,
+  };
+});
+const render = async html => applySeo(await renderLabel(html, await loadListening()));
 createServer(async (req,res) => {
   try {
     const requestUrl = new URL(req.url, 'http://localhost');
     const path = decodeURIComponent(requestUrl.pathname).replace(/\/{2,}/g, '/');
-    if (/^\/playlists(?:\/(?:index\.html)?)?$/.test(path)) {
-      res.writeHead(308, { Location: '/' + requestUrl.search + '#listen' });
-      return res.end();
-    }
-    // Endereços antigos das páginas, mantidos para links já compartilhados.
-    const moved = /^\/(trabalhos|estudio|artists)(\/.*)?$/.exec(path);
-    if (moved) {
-      const target = { trabalhos: '/lancamentos', estudio: '/selo', artists: '/artistas' }[moved[1]];
-      res.writeHead(308, { Location: target + (moved[2] || '/') + requestUrl.search });
+    for (const { match, target } of redirects) {
+      const found = match.exec(path);
+      if (!found) continue;
+      const [location, hash = ''] = target(found[1]).split('#');
+      res.writeHead(308, { Location: location + requestUrl.search + (hash && '#' + hash) });
       return res.end();
     }
     function redirect(canonical) {
@@ -42,7 +50,7 @@ createServer(async (req,res) => {
     if (path.endsWith('/index.html')) return redirect(path.slice(0, -'index.html'.length));
     let body = await readFile(file);
     if (extname(file) === '.html') {
-      body = Buffer.from(applySeo(await renderLabel(body.toString(), await loadListening())));
+      body = Buffer.from(await render(body.toString()));
     }
     const headers = {'Content-Type': types[extname(file)] || 'application/octet-stream', 'Accept-Ranges': 'bytes'};
     // Áudio precisa de requisições parciais para o navegador permitir avançar e voltar dentro da faixa.
@@ -58,6 +66,6 @@ createServer(async (req,res) => {
     res.end(body);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(await readFile(new URL('404.html', rootUrl), 'utf8').then(html => applySeo(html)).catch(() => 'Página não encontrada'));
+    res.end(await readFile(new URL('404.html', rootUrl), 'utf8').then(render).catch(() => 'Página não encontrada'));
   }
 }).listen(port, '127.0.0.1', () => console.log(`Local: http://127.0.0.1:${port}`));

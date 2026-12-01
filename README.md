@@ -19,16 +19,16 @@ A prévia local abre em http://127.0.0.1:4322/. O build estático sai em `dist/`
 - `lancamentos/index.html` reúne os lançamentos e suas faixas confirmadas.
 - `selo/index.html` apresenta a filosofia do selo e o contato.
 - `artistas/` contém as páginas individuais. As imagens continuam em `assets/artists/`.
-- Os endereços antigos `/trabalhos/`, `/estudio/` e `/artists/` redirecionam para os novos, em `vercel.json` e na prévia local.
-- `label.css` aplica a direção "o disco é o índice". A base de cor vem do espectro da logo, cada banda tem o próprio ambiente e os títulos usam a fonte Anybody (OFL, via Fontsource), variando a largura. O site usa português, com apenas a assinatura do hero em inglês. As larguras e os tamanhos das quatro linhas do hero (`.lockup`) foram ajustados juntos; ao mudar o texto, ajuste os dois.
+- Os endereços antigos `/trabalhos/`, `/estudio/`, `/artists/` e `/playlists` redirecionam para os novos. A lista fica só em `vercel.json`; a prévia local lê o mesmo arquivo.
+- `sonora.css` guarda a base: a paleta (espectro da logo), as fontes, o cabeçalho e o menu. `label.css` aplica a direção "o disco é o índice". A base de cor vem do espectro da logo, cada banda tem o próprio ambiente e os títulos usam a fonte Anybody (OFL, via Fontsource), variando a largura. O site usa português, com apenas a assinatura do hero em inglês. As larguras e os tamanhos das quatro linhas do hero (`.lockup`) foram ajustados juntos; ao mudar o texto, ajuste os dois.
 - O cabeçalho não tem fundo próprio: ele repousa sobre a primeira seção de cada página, com um sombreado leve. Uma nova página precisa reservar `--head` no topo da primeira seção.
-- `deck.js` transforma cada lista de faixas em sulcos no vinil, permite girar o disco arrastando e alterna os discos na home. Não reproduz nem simula áudio. Sem JavaScript, os dois discos e as listas continuam visíveis.
+- `deck.js` transforma cada lista de faixas em sulcos no vinil, permite girar o disco arrastando e alterna os discos na home. Enquanto um lançamento não tem faixas na vitrola, a lista continua texto: passar o mouse acende o sulco, mas nada convida a clicar. Com faixas, cada uma vira um botão e o leitor abaixo do disco mostra a escolhida. Sem JavaScript, os dois discos e as listas continuam visíveis.
 - `scripts/label.mjs` prepara os links da seção Ouvir e preenche a marcação da vitrola em `scripts/player-template.html`. `player.js` e `player.css` são os arquivos originais do componente.
-- As coleções antigas, demos e estudos continuam no repositório. O build do selo publica apenas as páginas e os recursos do novo catálogo.
+- As páginas e estudos da fase anterior (coleções, playlists, opções de marca e botões) saíram do repositório. Eles continuam na tag `arquivo-site-anterior`. O número de faixas dos cartões vem de `<!--count:lançamento-->`, preenchido a partir da lista em `scripts/label.mjs`.
 
 ## Áudio do catálogo
 
-Enquanto nenhuma faixa tem os arquivos de reprodução, a seção Ouvir mostra um aviso com o botão "Quero ser avisado" (um e-mail com assunto pronto, definido em `NOTIFY_HREF` em `scripts/label.mjs`), "Ouvir" aparece no menu como um link comum, sem o destaque laranja, e escolher uma faixa no disco mostra "prévia em breve". Para incorporar uma faixa autorizada, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par na pasta `audio/` do artista. Por exemplo, `pacific-days.mp3` e `pacific-days.m4a` em `assets/artists/people-in-pictures/audio/`. As listas em `scripts/label.mjs` definem a ordem das faixas no site e na vitrola, que carrega áudio sob demanda.
+Enquanto nenhuma faixa tem os arquivos de reprodução, a seção Ouvir passa a se chamar "Em breve" e mostra um aviso com o botão "Quero ser avisado" (um e-mail com assunto pronto, definido em `NOTIFY_HREF` em `scripts/label.mjs`) e o endereço de contato por extenso, para quem não usa um app de e-mail. "Ouvir" sai do menu e do rodapé. Para incorporar uma faixa autorizada, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par na pasta `audio/` do artista. Por exemplo, `pacific-days.mp3` e `pacific-days.m4a` em `assets/artists/people-in-pictures/audio/`. As listas em `scripts/label.mjs` definem a ordem das faixas no site e na vitrola, que carrega áudio sob demanda.
 
 ## SEO
 
@@ -40,7 +40,7 @@ Prévias e builds locais padrão usam `noindex` e omitem o sitemap. A página 40
 
 A imagem do hero foi criada com ImageGen e mostra o detalhe de um disco de vinil com luz âmbar, rótulo vermelho e fundo verde-petróleo. As versões responsivas estão em `assets/identidade/vinil-poster*.webp`.
 
-Os dois logotipos, as duas capas e as duas imagens editoriais foram recriados com o ImageGen a partir dos três painéis fornecidos e exportados em WebP nas pastas `assets/artists/people-in-pictures/` e `assets/artists/east-of-monday/`. As imagens editoriais ilustram a direção visual de cada projeto. As fotos complementares mostram pranchas na costa, um amplificador de guitarra e uma coleção de discos. A textura em `assets/identidade/papel-de-impressao.webp` continua arquivada e não é usada na direção atual.
+Os dois logotipos, as duas capas e as duas imagens editoriais foram recriados com o ImageGen a partir dos três painéis fornecidos e exportados em WebP nas pastas `assets/artists/people-in-pictures/` e `assets/artists/east-of-monday/`. As imagens editoriais ilustram a direção visual de cada projeto. As fotos complementares mostram pranchas na costa, um amplificador de guitarra e uma coleção de discos. A textura em `assets/identidade/papel-de-impressao.webp` continua arquivada e não é usada na direção atual. As capas também têm versões de 192 e 480 px (`-192.webp` e `-480.webp`), geradas com `cwebp -q 82 -resize`, para as miniaturas, o rótulo do vinil e o `srcset`.
 
 <details>
 <summary>Prompts usados no ImageGen</summary>

@@ -6,9 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "check": "node --check site.js && node --check logo.js && node --check deck.js && node --check estudos.js && node --check player.js && node --check scripts/catalogue.mjs && node --check scripts/label.mjs && node --check scripts/seo.mjs && node --check scripts/build.mjs && node --check scripts/serve.mjs",
+    "check": "node --check site.js && node --check logo.js && node --check deck.js && node --check player.js && node --check scripts/html.mjs && node --check scripts/label.mjs && node --check scripts/seo.mjs && node --check scripts/build.mjs && node --check scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test scripts/catalogue.test.mjs"
+    "test": "node --test scripts/site.test.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -1,9 +1,10 @@
 import { readFile, stat } from 'node:fs/promises';
-import { escapeHtml } from './catalogue.mjs';
+import { escapeHtml } from './html.mjs';
 
 const root = new URL('../', import.meta.url);
+export const CONTACT = 'contato@abt.dev.br';
 // Sem serviço de newsletter, o aviso de lançamento é um e-mail com assunto pronto.
-export const NOTIFY_HREF = 'mailto:contato@abt.dev.br?subject=Quero%20ser%20avisado%20dos%20lan%C3%A7amentos';
+export const NOTIFY_HREF = `mailto:${CONTACT}?subject=Quero%20ser%20avisado%20dos%20lan%C3%A7amentos`;
 export const STREAMING_SOON = 'Em breve no Spotify e na Apple Music';
 export const pages = [
   { file: 'index.html', path: '/', name: 'Abt Sonora' },
@@ -49,6 +50,10 @@ const releases = [
   },
 ];
 
+// "Don't Look Back" vira "dont-look-back"; "Coração" vira "coracao".
+export const slugify = title => title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export async function fileExists(path, base = root) {
   return (await stat(new URL(path.slice(1), base)).catch(error => {
     if (error.code === 'ENOENT') return null;
@@ -62,7 +67,7 @@ export async function loadListening(base = root) {
     const directory = `/assets/artists/${artistSlug}`;
     const cover = `${directory}/${releaseSlug}.webp`;
     for (const title of titles) {
-      const slug = title.toLowerCase().replaceAll(' ', '-');
+      const slug = slugify(title);
       const mp3 = `${directory}/audio/${slug}.mp3`;
       const aac = `${directory}/audio/${slug}.m4a`;
       if (!await fileExists(mp3, base) || !await fileExists(aac, base)) continue;
@@ -73,6 +78,13 @@ export async function loadListening(base = root) {
 }
 
 export async function renderLabel(html, tracks, base = root) {
+  // O número de faixas vem da mesma lista que monta o disco, para os dois não divergirem.
+  html = html.replace(/<!--count:([a-z-]+)-->/g, (_, slug) => {
+    const release = releases.find(item => item.releaseSlug === slug);
+    if (!release) throw new Error(`Lançamento desconhecido na contagem de faixas: ${slug}`);
+    return `${release.titles.length} faixas`;
+  });
+
   html = html.replace(/^([ \t]*)<!--tracklist:([a-z-]+)-->$/gm, (_, indent, slug) => {
     const release = releases.find(item => item.releaseSlug === slug);
     if (!release) throw new Error(`Lançamento desconhecido na lista de faixas: ${slug}`);
@@ -87,16 +99,18 @@ export async function renderLabel(html, tracks, base = root) {
     return soon + line.replace(/<!--.*-->/, '<a class="label-link" href="/#vitrola">Ouvir na Abt Sonora</a>');
   });
 
-  // Sem faixas, "Ouvir" deixa de ser o destaque do menu: o botão laranja não pode levar a uma espera.
-  if (!tracks.length) html = html.replace(' class="label-listen-link"', '');
+  // Sem faixas, "Ouvir" sai do menu e do rodapé: um link de navegação não pode levar a uma espera.
+  if (!tracks.length) html = html.replace(/^[ \t]*<a(?: class="label-listen-link")? href="\/#listen">Ouvir<\/a>\n/gm, '');
 
   if (!html.includes('<!--label-player-->')) return html;
   if (!tracks.length) {
     return html
       .replace(/^.*<!--(?:player-resources|label-mini)-->\n/gm, '')
+      .replace('<h2 id="listen-title">Ouvir</h2>', '<h2 id="listen-title">Em breve</h2>')
       .replace('<!--label-player-->', () => `<div class="listen-empty" id="vitrola">
           <p>Pacific Days e East of Monday chegam em breve ao Spotify e à Apple Music. Mande um e-mail e avisamos quando saírem.</p>
           <a class="label-button" href="${NOTIFY_HREF}">Quero ser avisado</a>
+          <p class="listen-address">Ou escreva para <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
         </div>`);
   }
 

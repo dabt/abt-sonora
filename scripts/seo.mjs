@@ -1,4 +1,4 @@
-import { escapeHtml } from './catalogue.mjs';
+import { escapeHtml } from './html.mjs';
 
 const defaultOrigin = 'https://sonora.abt.dev.br';
 const brand = 'Abt Sonora';

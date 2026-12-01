@@ -4,54 +4,9 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validateCatalogue, renderCatalogue, renderProject } from './catalogue.mjs';
-import { loadListening, renderLabel } from './label.mjs';
+import { loadListening, renderLabel, slugify } from './label.mjs';
 import { applySeo, seoSettings } from './seo.mjs';
 const root = new URL('../', import.meta.url);
-const fixture = { slug: 'estudo-de-teste', titulo: 'Estudo <de teste>', descricao: 'Som & imagem', categoria: 'musica', estado: 'publicado', capa: '/assets/img/frequencia.webp', capaAlt: 'Formas de cobre', contexto: ['Um teste, sem publicação.'], creditos: [{ funcao: 'Direção', nome: 'Pessoa de teste' }], links: [{ titulo: 'Canal', url: 'https://example.com/' }] };
-// The legacy catalogue renderer remains available for the archived project sources.
-const legacyListing = `<!--count:start--><!--count:end-->
-  <!--catalogue:start--><p>Ainda não há obras publicadas.</p>
-  <a href="/#laboratorio">Experimentar os arranjos</a><!--catalogue:end-->`;
-
-test('catálogo vazio mantém apresentação honesta e não cria filtros ou links de obras', () => {
-  const output = renderCatalogue(legacyListing, validateCatalogue([]));
-  assert.match(output, /Ainda não há obras publicadas/);
-  assert.match(output, /href="\/#laboratorio">Experimentar os arranjos/);
-  assert.doesNotMatch(output, /data-filter=|href="\/projetos\//);
-});
-
-test('publica somente obras aprovadas, com filtros reais e página acessível sem JavaScript', () => {
-  const draft = { ...fixture, slug: 'rascunho-secreto', estado: 'rascunho', titulo: 'Título privado' };
-  const other = { ...fixture, slug: 'outro-teste', categoria: 'audiovisual' };
-  const projects = validateCatalogue([fixture, other, draft]);
-  const output = renderCatalogue(legacyListing, projects);
-  assert.match(output, /href="\/projetos\/estudo-de-teste\/"/);
-  assert.match(output, /data-filter="musica"/);
-  assert.match(output, /2 trabalhos publicados/);
-  assert.doesNotMatch(output, /Experimentar os arranjos/);
-  assert.doesNotMatch(output, /Título privado|rascunho-secreto/);
-  assert.match(output, /Estudo &lt;de teste&gt;/);
-});
-
-test('dados inseguros ou inconsistentes impedem publicação', () => {
-  for (const change of [ { slug: '../escape' }, { categoria: 'toString' }, { capa: 'https://example.com/remote.jpg' }, { audio: '/assets/audio/../arquivo.mp3' }, { links: [{ titulo: 'X', url: 'javascript:alert(1)' }] }, { estado: 'qualquer' }, { ano: '2026' } ]) {
-    assert.throws(() => validateCatalogue([{ ...fixture, ...change }]));
-  }
-  assert.throws(() => validateCatalogue([fixture, fixture]));
-});
-
-test('modelo da obra escapa conteúdo e não cria mídias ou créditos vazios', async () => {
-  const template = await readFile(new URL('scripts/project-template.html', root), 'utf8');
-  const output = renderProject(template, fixture);
-  assert.match(output, /<h1>Estudo &lt;de teste&gt;<\/h1>/);
-  assert.match(output, /Direção/);
-  assert.doesNotMatch(output, /<audio|<video|\{\{TITLE\}\}/);
-  const withMedia = renderProject(template, { ...fixture, audio: '/assets/audio/teste.mp3', video: '/assets/video/teste.mp4' });
-  assert.match(withMedia, /<audio controls preload="none"/);
-  assert.match(withMedia, /<video controls playsinline preload="none"/);
-  assert.doesNotMatch(withMedia, /autoplay/);
-});
 
 test('metadados funcionam com e sem domínio e preservam noindex até lançamento', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
@@ -84,7 +39,18 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.match(html, /Quero ser avisado/);
   assert.equal((html.match(/Em breve no Spotify e na Apple Music/g) || []).length, 2);
   assert.match(html, /chegam em breve ao Spotify e à Apple Music/);
-  assert.doesNotMatch(html, /label-listen-link/);
+  assert.doesNotMatch(html, /label-listen-link|href="\/#listen"/);
+  assert.match(html, /<h2 id="listen-title">Em breve<\/h2>/);
+  assert.match(html, /class="listen-address">Ou escreva para <a href="mailto:contato@abt\.dev\.br">/);
+  assert.match(html, /Álbum · 9 faixas/);
+  assert.match(html, /EP · 5 faixas/);
+  assert.doesNotMatch(html, /<!--count:/);
+});
+
+test('nomes dos arquivos de áudio ignoram acentos, apóstrofos e pontuação', () => {
+  assert.equal(slugify('West Coast State of Mind'), 'west-coast-state-of-mind');
+  assert.equal(slugify("Don't Look Back"), 'dont-look-back');
+  assert.equal(slugify('Coração, Outra Vez!'), 'coracao-outra-vez');
 });
 
 test('áudio disponível chega à vitrola na ordem dos lançamentos e habilita os links de escuta', async t => {
@@ -114,6 +80,7 @@ test('áudio disponível chega à vitrola na ordem dos lançamentos e habilita o
   assert.equal((html.match(/Ouvir na Abt Sonora/g) || []).length, 2);
   assert.doesNotMatch(html, /\{\{|escutas\/|listen-empty/);
   assert.match(html, /class="label-listen-link"/);
+  assert.match(html, /<h2 id="listen-title">Ouvir<\/h2>/);
 });
 
 test('configuração preserva prévias protegidas e usa a origem canônica de produção', () => {
@@ -129,20 +96,20 @@ test('configuração preserva prévias protegidas e usa a origem canônica de pr
   assert.throws(() => seoSettings({ INDEXAR: '1', SITE_URL: '' }));
 });
 
-test('ficha usa capa própria, trilha de navegação e escapa dados de compartilhamento', async () => {
-  const template = await readFile(new URL('scripts/project-template.html', root), 'utf8');
-  const project = { ...fixture, titulo: 'Som "cru" </script>', capaAlt: 'Cobre & sombra' };
-  const path = `/projetos/${project.slug}/`;
+test('compartilhamento escapa título e imagem e monta a trilha de navegação', () => {
+  const title = 'Som &quot;cru&quot; &lt;/script&gt; | Abt Sonora';
+  const html = `<html><head><title>${title}</title>\n<meta name="description" content="Teste">\n  <!--seo-->\n  <!--/seo--></head></html>`;
+  const path = '/artistas/teste/';
   const origin = 'https://sonora.example.com';
-  const breadcrumbs = [{ name: 'Início', path: '/' }, { name: 'Projetos', path: '/trabalhos/' }, { name: project.titulo, path }];
-  const html = applySeo(renderProject(template, project), {
-    origin, index: true, page: { path, name: project.titulo, image: { path: project.capa, alt: project.capaAlt }, breadcrumbs },
-  });
-  assert.match(html, /og:title" content="Som &quot;cru&quot; &lt;\/script&gt; \| Abt Sonora"/);
-  assert.ok(html.includes(`<meta property="og:image" content="${origin}${project.capa}">`));
-  assert.match(html, /og:image:alt" content="Cobre &amp; sombra"/);
-  assert.doesNotMatch(html, /og:image:width|og:image:height/);
-  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
-  const trail = schema['@graph'].find(item => item['@type'] === 'BreadcrumbList');
+  const breadcrumbs = [{ name: 'Início', path: '/' }, { name: 'Som "cru" </script>', path }];
+  const image = { path: '/assets/artists/teste/editorial.webp', alt: 'Cobre & sombra' };
+  const out = applySeo(html, { origin, index: true, page: { path, name: 'Som "cru" </script>', image, breadcrumbs } });
+  assert.ok(out.includes(`og:title" content="${title}"`));
+  assert.ok(out.includes(`<meta property="og:image" content="${origin}${image.path}">`));
+  assert.match(out, /og:image:alt" content="Cobre &amp; sombra"/);
+  assert.doesNotMatch(out, /og:image:width|og:image:height/);
+  const json = out.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1];
+  assert.doesNotMatch(json, /<\/script>/);
+  const trail = JSON.parse(json)['@graph'].find(item => item['@type'] === 'BreadcrumbList');
   assert.deepEqual(trail.itemListElement.map(({ name, item }) => [name, item]), breadcrumbs.map(entry => [entry.name, origin + entry.path]));
 });

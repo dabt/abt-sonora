@@ -34,17 +34,31 @@
     });
     vinyl.prepend(svg);
 
+    function light(index) {
+      bands.forEach((band, position) => band.classList.toggle('is-lit', position === index));
+      items.forEach((item, position) => item.classList.toggle('is-lit', position === index));
+    }
+
+    // Sem o link da vitrola não há o que tocar: a lista continua texto e o disco só gira.
+    // Passar o mouse ainda liga a faixa ao sulco, sem convidar a um clique que não faz nada.
+    if (!set.querySelector('a[href="/#vitrola"]')) {
+      items.forEach((item, index) => {
+        for (const target of [item, bands[index]]) {
+          target.addEventListener('pointerenter', () => light(index));
+          target.addEventListener('pointerleave', () => light(-1));
+        }
+      });
+      mountSpin(vinyl, set.querySelector('[data-spin]'), () => {});
+      return;
+    }
+
     const hint = readout.textContent;
     const titles = items.map(item => item.textContent.trim());
-    // Sem o link da vitrola, escolher uma faixa não toca nada; o leitor diz isso em vez de prometer o play.
-    const playable = Boolean(set.querySelector('a[href="/#vitrola"]'));
     let pinned = -1;
 
     function show(index) {
-      bands.forEach((band, position) => band.classList.toggle('is-lit', position === index));
-      items.forEach((item, position) => item.classList.toggle('is-lit', position === index));
-      const note = index === pinned && !playable ? ' · prévia em breve' : '';
-      readout.textContent = index < 0 ? hint : `Faixa ${index + 1}: ${titles[index]}${note}`;
+      light(index);
+      readout.textContent = index < 0 ? hint : `Faixa ${index + 1}: ${titles[index]}`;
     }
 
     function pin(index) {
@@ -67,7 +81,6 @@
     });
 
     readout.hidden = false;
-    set.classList.add('has-grooves');
     mountSpin(vinyl, set.querySelector('[data-spin]'), event => {
       const index = bands.indexOf(event.target);
       if (index >= 0) pin(index);

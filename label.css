@@ -11,14 +11,6 @@
 }
 
 .label-site {
-  --night: #1a1142;
-  --night-deep: #120b30;
-  --cream: #f6e8cd;
-  --flare: #ff6b1a;
-  --crimson: #c31b45;
-  --violet: #4b2290;
-  --heading: Anybody, Archivo, Arial, sans-serif;
-  --gutter: clamp(1.25rem, 4.5vw, 5rem);
   --space: clamp(4rem, 8vw, 8.5rem);
   --head: 5.25rem;
   color-scheme: dark;
@@ -26,7 +18,6 @@
   background: var(--night);
 }
 
-.label-site .shell { width: min(100% - 2 * var(--gutter), 90rem); }
 .label-site h1, .label-site h2, .label-site h3 {
   font-family: var(--heading);
   font-weight: 850;
@@ -247,14 +238,14 @@
   font-weight: 700;
   line-height: 1.25;
 }
-.stage .release-soon { font-size: .76rem; font-stretch: 96%; border-radius: .9rem; }
+.stage .release-soon { border-radius: .9rem; }
 .release-soon::before { width: .5rem; height: .5rem; flex: none; border-radius: 50%; background: currentColor; content: ''; }
 
 .tracklist { margin: 0; padding: 0; list-style: none; counter-reset: track; font-variant-numeric: tabular-nums; }
 .tracklist li {
   display: grid;
   grid-template-columns: 1.9rem minmax(0, 1fr);
-  align-items: center;
+  align-items: baseline;
   border-radius: .4rem;
   counter-increment: track;
   transition: background-color .15s, color .15s;
@@ -326,6 +317,9 @@
 .label-listening .shell:has(.listen-empty) h2 { margin: 0; }
 .listen-empty { position: relative; display: grid; justify-items: start; gap: 1.25rem; padding-top: 2.4rem; font-size: 1.12rem; }
 .listen-empty p { margin: 0; }
+.listen-empty .listen-address { font-size: .95rem; color: color-mix(in srgb, var(--cream) 80%, transparent); }
+.listen-address a { text-decoration: underline; text-underline-offset: .2em; }
+.listen-address a:hover { color: var(--flare); }
 /* O espectro da logo, parado enquanto não há faixas para tocar. */
 .listen-empty::before {
   position: absolute;
@@ -333,7 +327,7 @@
   inset-inline: 0;
   height: .55rem;
   border-radius: 1rem;
-  background: linear-gradient(90deg, var(--flare), #e02d52 36%, #7a35c4 68%, #1796d6);
+  background: var(--spectrum);
   content: '';
 }
 .label-site :is(.record-player, .record-mini) { color-scheme: dark; color: var(--sand); }
@@ -474,7 +468,7 @@
 @container (max-width: 38rem) {
   .stage .deck-info { grid-template-columns: minmax(0, 1fr); }
 }
-@container (max-width: 25rem) {
+@container (max-width: 20rem) {
   .stage .tracklist { columns: 1; }
 }
 
@@ -483,10 +477,11 @@
   .crate { gap: .5rem; margin-top: 1.5rem; }
   .crate-item { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .5rem; padding: .4rem; }
   .crate-item strong { font-size: .85rem; font-stretch: 90%; }
-  .crate-item small { font-size: .72rem; }
-  .disc { aspect-ratio: 1.36; }
-  .disc-sleeve { width: 68%; }
-  .disc-vinyl { width: 70%; top: .5%; }
+  .crate-item small { font-size: .8rem; }
+  /* Capa e vinil lado a lado, para o rótulo e os sulcos continuarem à vista. */
+  .disc { aspect-ratio: 1.7; }
+  .disc-sleeve { width: 58%; }
+  .disc-vinyl { width: 58%; top: .5%; }
   .disc-readout { text-align: left; }
   /* No celular a lista vem logo abaixo do disco; o leitor das faixas fica junto dela. */
   .stage .deck-panel:not([hidden]) { display: flex; flex-direction: column; }

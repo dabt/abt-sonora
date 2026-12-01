@@ -1,5 +1,5 @@
 import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
-import { escapeHtml } from './catalogue.mjs';
+import { escapeHtml } from './html.mjs';
 import { fileExists, loadListening, pages, renderLabel } from './label.mjs';
 import { applySeo, seoSettings } from './seo.mjs';
 
