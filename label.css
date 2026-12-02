@@ -338,7 +338,7 @@
 }
 .label-site :is(.record-player, .record-mini) { color-scheme: dark; color: var(--sand); }
 .record-player[data-tone^='people-in-pictures'] { --record-aura: #687f80; --record-warm: #de985e; --record-backdrop: url('/assets/artists/people-in-pictures/pacific-days.webp'); }
-.record-player[data-tone^='east-of-monday'] { --record-aura: #0f3b41; --record-warm: #bc8329; --record-backdrop: url('/assets/artists/east-of-monday/east-of-monday.webp'); }
+.record-player[data-tone^='east-of-monday'] { --record-aura: #0f3b41; --record-warm: #bc8329; --record-backdrop: url('/assets/artists/east-of-monday/before-monday-comes.webp'); }
 .label-site .record-current h3 { font-stretch: 90%; }
 
 /* ---------- Filosofia: cartaz laranja ---------- */

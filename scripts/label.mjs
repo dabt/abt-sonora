@@ -38,9 +38,9 @@ const releases = [
   {
     artist: 'East of Monday',
     artistSlug: 'east-of-monday',
-    releaseSlug: 'east-of-monday',
-    tracklistLabel: 'Faixas do EP East of Monday',
-    description: 'Do EP de estreia de East of Monday.',
+    releaseSlug: 'before-monday-comes',
+    tracklistLabel: 'Faixas do EP Before Monday Comes',
+    description: 'Do EP de estreia Before Monday Comes, de East of Monday.',
     titles: [
       'Nothing Left to Lose',
       'Under My Skin',
@@ -109,7 +109,7 @@ export async function renderLabel(html, tracks, base = root) {
       .replace(/^.*<!--(?:player-resources|label-mini)-->\n/gm, '')
       .replace('<h2 id="listen-title">Ouvir</h2>', '<h2 id="listen-title">Em breve</h2>')
       .replace('<!--label-player-->', () => `<div class="listen-empty" id="vitrola">
-          <p>Pacific Days e East of Monday chegam em breve ao Spotify e à Apple Music. Mande um e-mail e avisamos quando saírem.</p>
+          <p>Pacific Days e Before Monday Comes chegam em breve ao Spotify e à Apple Music. Mande um e-mail e avisamos quando saírem.</p>
           <a class="label-button" href="${NOTIFY_HREF}">Quero ser avisado</a>
           <p class="listen-address">Ou escreva para <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
         </div>`);
