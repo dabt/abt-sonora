@@ -12,7 +12,10 @@
 
 .label-site {
   --space: clamp(4rem, 8vw, 8.5rem);
-  --head: 5.25rem;
+  /* Altura reservada para o cabeçalho, que repousa sobre a primeira seção. */
+  --head: 6rem;
+  /* Respiro entre o cabeçalho e o primeiro conteúdo de cada página. */
+  --head-gap: clamp(2.75rem, 6.5vw, 6rem);
   color-scheme: dark;
   color: var(--cream);
   background: var(--night);
@@ -110,25 +113,25 @@
 .stage[data-world='east'] { --world: #8c271c; --world-deep: #4f140f; --world-ink: #f7e4bf; --world-pop: #efae34; }
 .stage-inner {
   display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-  align-items: start;
-  gap: clamp(2rem, 5vw, 5.5rem);
-  padding-block: calc(var(--head) + 1.75rem) clamp(2.5rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  padding-block: calc(var(--head) + var(--head-gap)) clamp(3.5rem, 7vw, 6.5rem);
 }
-.stage-copy { container-type: inline-size; }
+/* A medida do texto limita o slogan, que cresce com ela. */
+.stage-copy { width: min(100%, 29rem); container-type: inline-size; }
 
 /* Cada linha ocupa a medida inteira mudando a largura da letra. */
-.label-site .lockup { margin: 0 0 1.75rem; font-weight: 880; letter-spacing: -.018em; line-height: .9; color: var(--world-ink); }
+.label-site .lockup { margin: 0 0 clamp(2rem, 3.5vw, 2.75rem); font-weight: 880; letter-spacing: -.018em; line-height: .9; color: var(--world-ink); }
 .lockup span { display: block; white-space: nowrap; }
 .lockup .l1 { font-size: 19.25cqi; font-stretch: 71%; }
 .lockup .l2 { font-size: 20.5cqi; font-stretch: 100%; }
 .lockup .l3 { font-size: 16.35cqi; font-stretch: 118%; color: var(--world-pop); }
 .lockup .l4 { font-size: 21.2cqi; font-stretch: 92%; color: var(--world-pop); }
-.stage-copy .label-lede { max-width: 36ch; margin-top: .55rem; }
 /* O que é o selo vem antes do slogan em inglês, para ser lido primeiro. */
-.stage-eyebrow { margin: 0 0 1.4rem; color: var(--world-pop); font-size: clamp(.95rem, 1.15vw, 1.1rem); }
+.stage-eyebrow { margin: 0 0 1.5rem; text-wrap: balance; color: var(--world-pop); font-size: clamp(.95rem, 1.15vw, 1.1rem); }
 
-.crate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; }
+.crate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .crate-item {
   display: grid;
   grid-template-columns: 3.75rem minmax(0, 1fr);
@@ -153,7 +156,7 @@
 /* O disco */
 .disc { position: relative; aspect-ratio: 1.56; }
 /* Em telas baixas o disco encolhe para as faixas continuarem à vista. */
-.stage .disc { width: min(100%, max(30rem, (100svh - 22rem) * 1.56)); margin-inline: auto; }
+.stage .disc { width: min(100%, max(28rem, (100svh - 24rem) * 1.56)); margin-inline: auto; }
 .disc-sleeve {
   position: absolute;
   z-index: 1;
@@ -213,12 +216,19 @@
   font-weight: 650;
 }
 .deck-info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.25rem clamp(1.25rem, 4cqi, 3rem);
-  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-top: 1.25rem;
+  border-top: 1.5px solid color-mix(in srgb, var(--world-ink) 24%, transparent);
 }
-.label-site .deck-story h3 { font-size: clamp(1.9rem, 6cqi, 2.9rem); font-stretch: 76%; }
+.label-site .deck-story h3 { font-size: clamp(1.75rem, 5cqi, 2.5rem); font-stretch: 76%; }
+.deck-story .release-credit { margin-block: .45rem 0; }
+.deck-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+.deck-actions .release-soon { margin: 0; }
 .release-credit { margin-block: .55rem .75rem; font-weight: 700; }
 .release-credit a { text-decoration: underline; text-underline-offset: .2em; }
 /* Aviso de lançamento nas plataformas: um selo discreto, sem logotipos. */
@@ -255,10 +265,6 @@
 .tracklist button { padding: .3rem .5rem .3rem .25rem; border: 0; background: none; color: inherit; text-align: left; line-height: 1.3; cursor: pointer; }
 .tracklist li.is-lit { background: var(--world-pop); color: var(--world-deep); }
 .tracklist button:focus-visible { outline-offset: -2px; }
-.stage .tracklist { columns: 2; column-gap: .75rem; align-self: start; font-size: .92rem; }
-.stage .tracklist li { break-inside: avoid; }
-.stage .deck-info { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
-.deck-all { margin-top: 1rem; }
 
 /* ---------- Artistas: dois pôsteres que se abrem ---------- */
 .artists { background: var(--night); }
@@ -315,7 +321,7 @@
 .label-site .label-listening h2 { margin-bottom: 1.75rem; font-size: clamp(2.25rem, 5.5vw, 4.5rem); font-stretch: 150%; }
 .label-listening .shell:has(.listen-empty) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
 .label-listening .shell:has(.listen-empty) h2 { margin: 0; }
-.listen-empty { position: relative; display: grid; justify-items: start; gap: 1.25rem; padding-top: 2.4rem; font-size: 1.12rem; }
+.listen-empty { position: relative; display: grid; justify-items: start; gap: 1.25rem; padding-top: 2.4rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
 .listen-empty p { margin: 0; }
 .listen-empty .listen-address { font-size: .95rem; color: color-mix(in srgb, var(--cream) 80%, transparent); }
 .listen-address a { text-decoration: underline; text-underline-offset: .2em; }
@@ -345,11 +351,11 @@
 .manifesto-photo { margin: 0; }
 .manifesto-photo img { width: 100%; aspect-ratio: 1.55; object-fit: cover; border-radius: 99rem 99rem .4rem .4rem; }
 .manifesto-copy { display: grid; justify-items: start; gap: 1.5rem; }
-.label-site .manifesto-copy p { font-size: clamp(1.08rem, 1.5vw, 1.28rem); font-weight: 500; line-height: 1.55; }
+.label-site .manifesto-copy p { font-size: clamp(1.12rem, 1.6vw, 1.4rem); font-weight: 500; line-height: 1.55; }
 .manifesto .label-button { --button-bg: var(--night); --button-ink: var(--cream); --button-hover: var(--violet); }
 
 /* ---------- Páginas internas ---------- */
-.label-page-head { container-type: inline-size; padding-block: calc(var(--head) + clamp(2rem, 4vw, 3.5rem)) clamp(2rem, 4vw, 3.5rem); }
+.label-page-head { container-type: inline-size; padding-block: calc(var(--head) + var(--head-gap)) clamp(2rem, 4vw, 3.5rem); }
 .label-site .label-page-head h1 { font-size: clamp(2.2rem, 13cqi, 11rem); font-stretch: 100%; line-height: .86; }
 .catalogue-page .label-page-head h1 { font-stretch: 96%; }
 .label-page-head .label-lede { margin-top: 1.4rem; }
@@ -389,7 +395,7 @@
   background: linear-gradient(90deg, var(--world-deep) 4%, color-mix(in srgb, var(--world-deep) 80%, transparent) 40%, transparent 74%),
     linear-gradient(0deg, color-mix(in srgb, var(--world-deep) 80%, transparent), transparent 55%);
 }
-.artist-hero-inner { display: flex; min-height: clamp(36rem, 82svh, 50rem); align-items: flex-end; padding-block: calc(var(--head) + 1.75rem) clamp(2.5rem, 5vw, 5rem); }
+.artist-hero-inner { display: flex; min-height: clamp(36rem, 82svh, 50rem); align-items: flex-end; padding-block: calc(var(--head) + var(--head-gap)) clamp(2.5rem, 5vw, 5rem); }
 .artist-hero-inner > div { display: grid; justify-items: start; gap: 1.1rem; max-width: 40rem; }
 .artist-hero h1 { margin: 0; }
 .artist-hero .artist-wordmark { width: min(100%, 36rem); }
@@ -442,7 +448,7 @@
 /* ---------- Telas menores ---------- */
 @media (max-width: 920px) {
   .stage-inner, .release-detail { grid-template-columns: minmax(0, 1fr); }
-  .stage-copy { width: min(100%, 38rem); }
+  .stage-copy { width: min(100%, 32rem); }
   .release-artwork, .release-detail-copy { width: min(100%, 46rem); }
 }
 
@@ -465,16 +471,9 @@
   .label-listening .shell:has(.listen-empty) { grid-template-columns: minmax(0, 1fr); }
 }
 
-@container (max-width: 38rem) {
-  .stage .deck-info { grid-template-columns: minmax(0, 1fr); }
-}
-@container (max-width: 20rem) {
-  .stage .tracklist { columns: 1; }
-}
-
 @media (max-width: 560px) {
   .stage .disc { width: 100%; }
-  .crate { gap: .5rem; margin-top: 1.5rem; }
+  .crate { gap: .5rem; }
   .crate-item { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .5rem; padding: .4rem; }
   .crate-item strong { font-size: .85rem; font-stretch: 90%; }
   .crate-item small { font-size: .8rem; }
@@ -483,9 +482,6 @@
   .disc-sleeve { width: 58%; }
   .disc-vinyl { width: 58%; top: .5%; }
   .disc-readout { text-align: left; }
-  /* No celular a lista vem logo abaixo do disco; o leitor das faixas fica junto dela. */
-  .stage .deck-panel:not([hidden]) { display: flex; flex-direction: column; }
-  .stage .disc-readout { order: 1; margin-top: .75rem; }
 }
 
 /* Alvos de toque com pelo menos 44px em telas de toque. */

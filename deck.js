@@ -21,7 +21,12 @@
     const vinyl = set.querySelector('[data-vinyl]');
     const items = [...set.querySelectorAll('.tracklist li')];
     const readout = set.querySelector('[data-readout]');
-    if (!vinyl || !items.length || !readout) return;
+    if (!vinyl) return;
+    // Na home o disco vem sem a lista de faixas: ele só gira.
+    if (!items.length || !readout) {
+      mountSpin(vinyl, set.querySelector('[data-spin]'), () => {});
+      return;
+    }
 
     const svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('class', 'disc-grooves');
