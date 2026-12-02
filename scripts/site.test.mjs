@@ -42,7 +42,7 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.doesNotMatch(html, /label-listen-link|href="\/#listen"/);
   assert.match(html, /<h2 id="listen-title">Em breve<\/h2>/);
   assert.match(html, /class="listen-address">Ou escreva para <a href="mailto:contato@abt\.dev\.br">/);
-  assert.match(html, /Álbum · 9 faixas/);
+  assert.match(html, /Álbum · 10 faixas/);
   assert.match(html, /EP · 5 faixas/);
   assert.doesNotMatch(html, /<!--count:/);
 });

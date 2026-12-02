@@ -32,6 +32,7 @@ const releases = [
       'Golden Coast',
       'When the Sun Goes Down',
       'Somewhere in the Sun',
+      'Let It Set Me Free',
     ],
   },
   {
