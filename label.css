@@ -449,7 +449,19 @@
 .label-principles dt { font-family: var(--heading); font-size: clamp(1.35rem, 6vw, 1.55rem); font-stretch: 105%; font-weight: 850; line-height: 1; }
 @media (min-width: 801px) { .label-principles dt { font-size: clamp(1.55rem, 2.8vw, 2.5rem); } }
 .label-principles dd { max-width: 40ch; margin-top: .75rem; font-size: 1.1rem; }
+/* Como trabalhamos: um processo em ordem, por isso numerado. Os números seguem os dias do calendário de estreias. */
+.label-process { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: 0 var(--space); }
+.label-site .label-process h2 { font-size: clamp(2.6rem, 5.4vw, 5rem); font-stretch: 78%; }
+.label-process-head p { margin-top: 1.25rem; font-size: clamp(1.05rem, 1.4vw, 1.22rem); }
+@media (min-width: 801px) { .label-process-head { position: sticky; top: 2rem; } }
+.label-process ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.label-process li { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); column-gap: 1.25rem; padding-block: 1.5rem; border-top: 1px solid var(--line); counter-increment: step; }
+.label-process li:last-child { border-bottom: 1px solid var(--line); }
+.label-process li::before { grid-row: span 2; color: var(--flare); content: counter(step); font-family: var(--heading); font-size: 3.6rem; font-stretch: 58%; font-weight: 900; line-height: .8; }
+.label-site .label-process h3 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-stretch: 110%; line-height: 1.1; }
+.label-process li p { margin-top: .5rem; font-size: 1.05rem; }
 .label-about-contact { padding-block: 0 var(--space); }
+.label-about-contact p { margin-bottom: .75rem; font-size: clamp(1.05rem, 1.4vw, 1.22rem); }
 .label-site .label-about-contact h2 { margin-bottom: .5rem; font-size: 1.4rem; font-stretch: 120%; }
 .label-about-contact .label-link { max-width: 100%; font-family: var(--heading); font-size: clamp(1.45rem, 6.4vw, 6rem); font-stretch: 90%; font-weight: 800; overflow-wrap: anywhere; }
 .label-about-contact .label-link:hover { color: var(--flare); text-decoration-thickness: .08em; }
@@ -489,7 +501,7 @@
 @media (max-width: 800px) {
   .posters { flex-direction: column; min-height: 0; }
   .poster, .poster:is(:hover, :focus-within) { flex: none; min-height: 40rem; }
-  .manifesto-inner, .label-principles, .label-footer-main { grid-template-columns: minmax(0, 1fr); }
+  .manifesto-inner, .label-principles, .label-process, .label-footer-main { grid-template-columns: minmax(0, 1fr); }
   .footer-brand { grid-row: auto; }
   .label-footer-nav { justify-items: start; }
   .label-contact { justify-self: start; }
@@ -509,6 +521,8 @@
 }
 
 @media (max-width: 560px) {
+  .label-process li { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: .9rem; }
+  .label-process li::before { font-size: 3rem; }
   .stage .disc { width: 100%; }
   .crate { gap: .5rem; }
   .crate-item { grid-template-columns: 2.75rem minmax(0, 1fr); gap: .5rem; padding: .4rem; }
