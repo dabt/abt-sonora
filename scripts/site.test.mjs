@@ -37,14 +37,32 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.doesNotMatch(html, /data-record-player|player\.js|<audio|escutas\//);
   assert.doesNotMatch(html, /<!--(?:label-player|label-mini|listen:)/);
   assert.match(html, /Quero ser avisado/);
-  assert.equal((html.match(/Em breve no Spotify e na Apple Music/g) || []).length, 2);
-  assert.match(html, /chegam em breve ao Spotify e à Apple Music/);
+  // Adesivo de estreia em cada capa, decorativo, com a data do disco.
+  assert.equal((html.match(/<span class="sleeve-sticker" aria-hidden="true"><span>Estreia<\/span><b>5 fev<\/b><span>2027<\/span><\/span>/g) || []).length, 2);
+  // Calendário: duas paradas em ordem, com o que sai em cada data.
+  const stops = [...html.matchAll(/<li class="premiere">[\s\S]*?<\/ul>/g)].map(([stop]) => stop);
+  assert.equal(stops.length, 2);
+  assert.match(stops[0], /<time datetime="2027-01-08"><span class="visually-hidden">8 de janeiro de 2027<\/span>/);
+  assert.deepEqual([...stops[0].matchAll(/<small>([^<]+)<\/small><\/span><\/li>/g)].map(([, credit]) => credit), ['Single de People in Pictures', 'Single de East of Monday']);
+  assert.match(stops[1], /<time datetime="2027-02-05"><span class="visually-hidden">5 de fevereiro de 2027<\/span>/);
+  assert.match(stops[1], /<a href="\/lancamentos\/#pacific-days">Pacific Days<\/a>[\s\S]*<a href="\/lancamentos\/#east-of-monday">Before Monday Comes<\/a>/);
+  assert.match(html, /nothing-left-to-lose-single-192\.webp/);
+  assert.doesNotMatch(html, /release-soon|em breve/i);
   assert.doesNotMatch(html, /label-listen-link|href="\/#listen"/);
-  assert.match(html, /<h2 id="listen-title">Em breve<\/h2>/);
+  assert.match(html, /<h2 id="listen-title">Estreias<\/h2>/);
   assert.match(html, /class="listen-address">Ou escreva para <a href="mailto:contato@abt\.dev\.br">/);
   assert.match(html, /Álbum · 10 faixas/);
   assert.match(html, /EP · 5 faixas/);
   assert.doesNotMatch(html, /<!--count:/);
+});
+
+test('páginas de disco listam as datas do single e do disco completo', async () => {
+  const source = await readFile(new URL('lancamentos/index.html', root), 'utf8');
+  const html = await renderLabel(source, []);
+  assert.equal((html.match(/<dl class="release-dates">/g) || []).length, 2);
+  assert.match(html, /<dt>Single Pacific Days<\/dt><dd><time datetime="2027-01-08">8 de janeiro de 2027<\/time><\/dd>/);
+  assert.match(html, /<dt>EP completo<\/dt><dd><time datetime="2027-02-05">5 de fevereiro de 2027<\/time><\/dd>/);
+  assert.doesNotMatch(html, /<!--(?:sticker|dates|listen):/);
 });
 
 test('nomes dos arquivos de áudio ignoram acentos, apóstrofos e pontuação', () => {

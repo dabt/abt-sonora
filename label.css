@@ -228,28 +228,40 @@
 .label-site .deck-story h3 { font-size: clamp(1.75rem, 5cqi, 2.5rem); font-stretch: 76%; }
 .deck-story .release-credit { margin-block: .45rem 0; }
 .deck-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
-.deck-actions .release-soon { margin: 0; }
 .release-credit { margin-block: .55rem .75rem; font-weight: 700; }
 .release-credit a { text-decoration: underline; text-underline-offset: .2em; }
-/* Aviso de lançamento nas plataformas: um selo discreto, sem logotipos. */
-.release-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  width: fit-content;
-  margin-top: .9rem;
-  padding: .3rem .85rem .3rem .65rem;
-  border: 1.5px solid color-mix(in srgb, var(--world-pop) 70%, transparent);
-  border-radius: 99rem;
-  color: var(--world-pop);
+/* O adesivo de estreia, colado no plástico da capa como nas lojas de disco.
+   Ele acompanha a capa (gira com ela) e mede em relação a ela, por isso a capa é um contêiner. */
+.disc-sleeve { container-type: inline-size; }
+.sleeve-sticker {
+  position: absolute;
+  bottom: 6%;
+  left: 5%;
+  display: grid;
+  width: 27cqi;
+  aspect-ratio: 1;
+  place-content: center;
+  justify-items: center;
+  border-radius: 50%;
+  rotate: -9deg;
+  background:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / .38), transparent 34%),
+    var(--world-pop);
+  box-shadow: 0 .15rem .2rem rgb(0 0 0 / .25), 0 .6rem 1.2rem rgb(0 0 0 / .22), inset 0 0 0 .35cqi rgb(255 255 255 / .28);
+  color: var(--world-deep);
   font-family: var(--heading);
-  font-size: .85rem;
-  font-stretch: 108%;
-  font-weight: 700;
-  line-height: 1.25;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
 }
-.stage .release-soon { border-radius: .9rem; }
-.release-soon::before { width: .5rem; height: .5rem; flex: none; border-radius: 50%; background: currentColor; content: ''; }
+.sleeve-sticker span { font-size: 3.2cqi; font-stretch: 112%; font-weight: 750; }
+.sleeve-sticker b { margin-block: .9cqi .7cqi; font-size: 6.6cqi; font-stretch: 122%; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
+
+/* As duas datas de cada disco, abaixo das faixas: primeiro o single, depois o disco. */
+.release-dates { display: grid; margin: 1.5rem 0 0; font-variant-numeric: tabular-nums; }
+.release-dates div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1.5rem; padding-block: .6rem; border-bottom: 1px solid color-mix(in srgb, var(--world-ink) 22%, transparent); }
+.release-dates dt { font-weight: 600; }
+.release-dates dd { margin: 0; color: var(--world-pop); font-family: var(--heading); font-stretch: 112%; font-weight: 750; }
 
 .tracklist { margin: 0; padding: 0; list-style: none; counter-reset: track; font-variant-numeric: tabular-nums; }
 .tracklist li {
@@ -316,26 +328,35 @@
   .poster:is(:hover, :focus-within) .poster-snapshot { rotate: 1deg; translate: 0 -.5rem; }
 }
 
-/* ---------- Ouvir ---------- */
-.label-listening { padding-block: clamp(3rem, 6vw, 6rem); background: var(--night); }
+/* ---------- Ouvir e, antes das faixas, o calendário de estreias ---------- */
+.label-listening { padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--night); }
 .label-site .label-listening h2 { margin-bottom: 1.75rem; font-size: clamp(2.25rem, 5.5vw, 4.5rem); font-stretch: 150%; }
-.label-listening .shell:has(.listen-empty) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
-.label-listening .shell:has(.listen-empty) h2 { margin: 0; }
-.listen-empty { position: relative; display: grid; justify-items: start; gap: 1.25rem; padding-top: 2.4rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
-.listen-empty p { margin: 0; }
-.listen-empty .listen-address { font-size: .95rem; color: color-mix(in srgb, var(--cream) 80%, transparent); }
+.label-site .label-listening:has(.listen-empty) h2 { margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem); }
+
+/* Uma parada por data. O eixo é o espectro da logo, do laranja ao azul, na ordem do tempo. */
+.premieres { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); margin: 0; padding: 0; list-style: none; }
+.premieres::before { position: absolute; top: .45rem; inset-inline: 0 -1rem; height: .3rem; border-radius: 1rem; background: var(--spectrum); content: ''; }
+.premiere { position: relative; padding-top: 2.6rem; }
+.premiere::before { position: absolute; top: 0; left: 0; width: 1.2rem; height: 1.2rem; border: .3rem solid var(--night); border-radius: 50%; background: var(--cream); content: ''; }
+.label-site .premiere h3 { margin-bottom: 1.6rem; font-weight: inherit; line-height: 1; }
+/* Como num calendário de parede: o dia em número alto e estreito, o mês e o ano largos ao lado. */
+.premiere time { display: flex; align-items: center; gap: .9rem; }
+.premiere-day { font-size: clamp(5rem, 8.5vw, 7.75rem); font-stretch: 58%; font-weight: 900; letter-spacing: -.04em; line-height: .78; }
+.premiere-month { display: grid; gap: .35rem; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-stretch: 128%; font-weight: 850; letter-spacing: -.02em; }
+.premiere-month small { font-family: var(--body); font-size: 1rem; font-stretch: 100%; font-weight: 600; letter-spacing: 0; color: color-mix(in srgb, var(--cream) 72%, transparent); }
+.premiere-releases { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.premiere-releases li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: 1rem; }
+.premiere-releases img { width: 100%; aspect-ratio: 1; border-radius: .25rem; box-shadow: 0 .5rem 1rem rgb(0 0 0 / .35); }
+.premiere-releases strong { display: block; font-family: var(--heading); font-size: 1.2rem; font-stretch: 96%; font-weight: 800; line-height: 1.15; }
+.premiere-releases small { display: block; margin-top: .2rem; font-size: .92rem; color: var(--world-pop); }
+.premiere-releases a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+.premiere-releases a:hover { color: var(--world-pop); }
+
+.premieres-notify { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(2.75rem, 5vw, 4rem); padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.label-site .premieres-notify p:first-child { max-width: 40ch; font-size: 1.08rem; }
+.premieres-notify .listen-address { flex-basis: 100%; font-size: .95rem; color: color-mix(in srgb, var(--cream) 78%, transparent); }
 .listen-address a { text-decoration: underline; text-underline-offset: .2em; }
 .listen-address a:hover { color: var(--flare); }
-/* O espectro da logo, parado enquanto não há faixas para tocar. */
-.listen-empty::before {
-  position: absolute;
-  top: .55rem;
-  inset-inline: 0;
-  height: .55rem;
-  border-radius: 1rem;
-  background: var(--spectrum);
-  content: '';
-}
 .label-site :is(.record-player, .record-mini) { color-scheme: dark; color: var(--sand); }
 .record-player[data-tone^='people-in-pictures'] { --record-aura: #687f80; --record-warm: #de985e; --record-backdrop: url('/assets/artists/people-in-pictures/pacific-days.webp'); }
 .record-player[data-tone^='east-of-monday'] { --record-aura: #0f3b41; --record-warm: #bc8329; --record-backdrop: url('/assets/artists/east-of-monday/before-monday-comes.webp'); }
@@ -373,6 +394,10 @@
   color: var(--world-ink);
 }
 .release-artwork { min-width: 0; }
+/* Em tela larga o disco acompanha a leitura das faixas, em vez de deixar um vazio ao lado delas. */
+@media (min-width: 921px) {
+  .release-artwork { position: sticky; top: clamp(1.5rem, 4vw, 3rem); }
+}
 .label-site .release-detail :is(h2, h3) { font-size: clamp(2.6rem, 6vw, 5.5rem); font-stretch: 72%; }
 .release-detail-copy > p:not(.release-credit, .release-kind) { margin-block: .85rem 1.5rem; }
 .release-detail-copy .label-kicker { margin-bottom: .6rem; color: var(--world-pop); font-family: var(--heading); font-stretch: 115%; font-weight: 750; }
@@ -468,7 +493,19 @@
   .footer-brand { grid-row: auto; }
   .label-footer-nav { justify-items: start; }
   .label-contact { justify-self: start; }
-  .label-listening .shell:has(.listen-empty) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* No celular o tempo corre para baixo: o espectro vira uma linha vertical à esquerda. */
+@media (max-width: 700px) {
+  .premieres { grid-template-columns: minmax(0, 1fr); padding-left: 2rem; }
+  .premieres::before { top: .45rem; bottom: 0; left: .45rem; inset-inline-end: auto; width: .3rem; height: auto; background: linear-gradient(var(--flare), var(--coral) 36%, var(--violet-bright) 68%, var(--pacific)); }
+  .premiere { padding-top: 0; }
+  .premiere::before { left: -2rem; }
+}
+
+/* Em telas estreitas os dois cartões se empilham, para título e número de faixas caberem numa linha cada. */
+@media (max-width: 480px) {
+  .crate { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {

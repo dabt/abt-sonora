@@ -5,7 +5,6 @@ const root = new URL('../', import.meta.url);
 export const CONTACT = 'contato@abt.dev.br';
 // Sem serviço de newsletter, o aviso de lançamento é um e-mail com assunto pronto.
 export const NOTIFY_HREF = `mailto:${CONTACT}?subject=Quero%20ser%20avisado%20dos%20lan%C3%A7amentos`;
-export const STREAMING_SOON = 'Em breve no Spotify e na Apple Music';
 export const pages = [
   { file: 'index.html', path: '/', name: 'Abt Sonora' },
   { file: 'lancamentos/index.html', path: '/lancamentos/', name: 'Lançamentos', type: 'CollectionPage' },
@@ -19,7 +18,14 @@ const releases = [
   {
     artist: 'People in Pictures',
     artistSlug: 'people-in-pictures',
+    title: 'Pacific Days',
     releaseSlug: 'pacific-days',
+    // Âncora do disco em /lancamentos/ e ambiente de cor (classes .people e .east em label.css).
+    anchor: 'pacific-days',
+    world: 'people',
+    kind: 'Álbum',
+    releaseDate: '2027-02-05',
+    single: { title: 'Pacific Days', date: '2027-01-08' },
     tracklistLabel: 'Faixas do álbum Pacific Days',
     description: 'Do álbum de estreia Pacific Days, de People in Pictures.',
     titles: [
@@ -38,7 +44,13 @@ const releases = [
   {
     artist: 'East of Monday',
     artistSlug: 'east-of-monday',
+    title: 'Before Monday Comes',
     releaseSlug: 'before-monday-comes',
+    anchor: 'east-of-monday',
+    world: 'east',
+    kind: 'EP',
+    releaseDate: '2027-02-05',
+    single: { title: 'Nothing Left to Lose', date: '2027-01-08' },
     tracklistLabel: 'Faixas do EP Before Monday Comes',
     description: 'Do EP de estreia Before Monday Comes, de East of Monday.',
     titles: [
@@ -50,6 +62,30 @@ const releases = [
     ],
   },
 ];
+
+// "2027-02-05" vira "5 de fevereiro de 2027" ou, no adesivo, "5 fev". UTC evita que o fuso volte um dia.
+const asDate = iso => new Date(`${iso}T00:00:00Z`);
+const longDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
+const shortMonth = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
+const timeTag = iso => `<time datetime="${iso}">${longDate.format(asDate(iso))}</time>`;
+const recordName = kind => (kind === 'EP' ? 'EP' : 'Álbum');
+
+// Adesivo colado no plástico da capa, como nas lojas de disco. É decorativo: a data também está em texto na página.
+function sleeveSticker({ releaseDate }) {
+  const date = asDate(releaseDate);
+  const month = shortMonth.format(date).replace('.', '');
+  return `<span class="sleeve-sticker" aria-hidden="true"><span>Estreia</span><b>${date.getUTCDate()} ${month}</b><span>${date.getUTCFullYear()}</span></span>`;
+}
+
+// Nas páginas do disco, as duas datas em ordem: primeiro o single, depois o disco completo.
+function releaseDates({ kind, releaseDate, single }, indent) {
+  const rows = [
+    [`Single ${escapeHtml(single.title)}`, single.date],
+    [`${recordName(kind)} completo`, releaseDate],
+  ].map(([label, iso]) => `${indent}  <div><dt>${label}</dt><dd>${timeTag(iso)}</dd></div>`);
+  return `${indent}<dl class="release-dates">\n${rows.join('\n')}\n${indent}</dl>`;
+}
 
 // "Don't Look Back" vira "dont-look-back"; "Coração" vira "coracao".
 export const slugify = title => title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -78,6 +114,42 @@ export async function loadListening(base = root) {
   return tracks;
 }
 
+// Calendário de estreias da home: uma parada por data, com as capas do que sai em cada uma.
+function premieres() {
+  const entries = releases.flatMap(release => [
+    {
+      date: release.single.date,
+      world: release.world,
+      title: release.single.title,
+      credit: `Single de ${release.artist}`,
+      cover: `/assets/artists/${release.artistSlug}/${slugify(release.single.title)}-single-192.webp`,
+    },
+    {
+      date: release.releaseDate,
+      world: release.world,
+      title: release.title,
+      credit: `${recordName(release.kind)} de ${release.artist}`,
+      cover: `/assets/artists/${release.artistSlug}/${release.releaseSlug}-192.webp`,
+      href: `/lancamentos/#${release.anchor}`,
+    },
+  ]);
+  const dates = [...new Set(entries.map(entry => entry.date))].sort();
+  const stops = dates.map(iso => {
+    const items = entries.filter(entry => entry.date === iso).map(entry => {
+      const title = entry.href ? `<a href="${entry.href}">${escapeHtml(entry.title)}</a>` : escapeHtml(entry.title);
+      return `              <li class="${entry.world}"><img src="${entry.cover}" width="192" height="192" alt="" loading="lazy" decoding="async"><span><strong>${title}</strong><small>${escapeHtml(entry.credit)}</small></span></li>`;
+    });
+    const date = asDate(iso);
+    return `          <li class="premiere">
+            <h3><time datetime="${iso}"><span class="visually-hidden">${longDate.format(date)}</span><span class="premiere-day" aria-hidden="true">${date.getUTCDate()}</span><span class="premiere-month" aria-hidden="true">${monthName.format(date)}<small>${date.getUTCFullYear()}</small></span></time></h3>
+            <ul class="premiere-releases">
+${items.join('\n')}
+            </ul>
+          </li>`;
+  });
+  return `<ol class="premieres">\n${stops.join('\n')}\n        </ol>`;
+}
+
 export async function renderLabel(html, tracks, base = root) {
   // O número de faixas vem da mesma lista que monta o disco, para os dois não divergirem.
   html = html.replace(/<!--count:([a-z-]+)-->/g, (_, slug) => {
@@ -93,11 +165,22 @@ export async function renderLabel(html, tracks, base = root) {
     return `${indent}<ol class="tracklist" aria-label="${escapeHtml(release.tracklistLabel)}">\n${items}\n${indent}</ol>`;
   });
 
-  // Os discos ainda não estão nas plataformas: o aviso é texto, sem links nem logotipos das marcas.
+  html = html.replace(/<!--sticker:([a-z-]+)-->/g, (_, slug) => {
+    const release = releases.find(item => item.releaseSlug === slug);
+    if (!release) throw new Error(`Lançamento desconhecido no adesivo: ${slug}`);
+    return sleeveSticker(release);
+  });
+
+  html = html.replace(/^([ \t]*)<!--dates:([a-z-]+)-->$/gm, (_, indent, slug) => {
+    const release = releases.find(item => item.releaseSlug === slug);
+    if (!release) throw new Error(`Lançamento desconhecido nas datas: ${slug}`);
+    return releaseDates(release, indent);
+  });
+
+  // Com faixas na vitrola, cada disco ganha o link para ouvir; sem elas, a marcação some.
   html = html.replace(/^([ \t]*)<!--listen:([a-z-]+)-->\n/gm, (line, indent, artist) => {
-    const soon = `${indent}<p class="release-soon">${STREAMING_SOON}</p>\n`;
-    if (!tracks.some(track => track.artistSlug === artist)) return soon;
-    return soon + line.replace(/<!--.*-->/, '<a class="label-link" href="/#vitrola">Ouvir na Abt Sonora</a>');
+    if (!tracks.some(track => track.artistSlug === artist)) return '';
+    return line.replace(/<!--.*-->/, '<a class="label-link" href="/#vitrola">Ouvir na Abt Sonora</a>');
   });
 
   // Sem faixas, "Ouvir" sai do menu e do rodapé: um link de navegação não pode levar a uma espera.
@@ -107,12 +190,15 @@ export async function renderLabel(html, tracks, base = root) {
   if (!tracks.length) {
     return html
       .replace(/^.*<!--(?:player-resources|label-mini)-->\n/gm, '')
-      .replace('<h2 id="listen-title">Ouvir</h2>', '<h2 id="listen-title">Em breve</h2>')
+      .replace('<h2 id="listen-title">Ouvir</h2>', '<h2 id="listen-title">Estreias</h2>')
       .replace('<!--label-player-->', () => `<div class="listen-empty" id="vitrola">
-          <p>Pacific Days e Before Monday Comes chegam em breve ao Spotify e à Apple Music. Mande um e-mail e avisamos quando saírem.</p>
+        ${premieres()}
+        <div class="premieres-notify">
+          <p>Os quatro chegam ao Spotify, à Apple Music e às outras plataformas. Quer um lembrete no dia?</p>
           <a class="label-button" href="${NOTIFY_HREF}">Quero ser avisado</a>
           <p class="listen-address">Ou escreva para <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
-        </div>`);
+        </div>
+      </div>`);
   }
 
   const template = await readFile(new URL('scripts/player-template.html', base), 'utf8');
