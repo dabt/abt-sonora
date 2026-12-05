@@ -463,7 +463,18 @@
 .label-process li::before { grid-row: span 2; color: var(--flare); content: counter(step); font-family: var(--heading); font-size: 3.6rem; font-stretch: 58%; font-weight: 900; line-height: .8; }
 .label-site .label-process h3 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-stretch: 110%; line-height: 1.1; }
 .label-process li p { margin-top: .5rem; font-size: 1.05rem; }
-.label-about-contact { padding-block: 0 var(--space); }
+.label-about-contact { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); grid-template-areas: "photo text" "link link"; align-items: end; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding-block: 0 var(--space); }
+.label-about-contact-text { grid-area: text; padding-bottom: .5rem; }
+.label-about-contact .label-link { grid-area: link; justify-self: start; }
+/* Foto colada, como as dos pôsteres das bandas: borda creme e um leve giro. */
+.label-producer { grid-area: photo; margin: 0; rotate: -3deg; }
+.label-producer img { display: block; width: 100%; aspect-ratio: 1.5; object-fit: cover; border: .4rem solid var(--cream); box-shadow: 0 1rem 2rem rgb(0 0 0 / .4); }
+.label-producer figcaption { margin-top: .7rem; font-size: .95rem; line-height: 1.3; }
+.label-producer figcaption strong { display: block; font-family: var(--heading); font-size: 1.15rem; font-stretch: 115%; font-weight: 800; }
+@media (max-width: 700px) {
+  .label-about-contact { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "text" "link"; }
+  .label-producer { width: min(70vw, 20rem); }
+}
 .label-about-contact p { margin-bottom: .75rem; font-size: clamp(1.05rem, 1.4vw, 1.22rem); }
 .label-site .label-about-contact h2 { margin-bottom: .5rem; font-size: 1.4rem; font-stretch: 120%; }
 .label-about-contact .label-link { max-width: 100%; font-family: var(--heading); font-size: clamp(1.45rem, 6.4vw, 6rem); font-stretch: 90%; font-weight: 800; overflow-wrap: anywhere; }
