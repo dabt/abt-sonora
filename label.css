@@ -380,6 +380,9 @@
 .label-site .label-page-head h1 { font-size: clamp(2.2rem, 13cqi, 11rem); font-stretch: 100%; line-height: .86; }
 .catalogue-page .label-page-head h1 { font-stretch: 96%; }
 .label-page-head .label-lede { margin-top: 1.4rem; }
+.label-page-head .label-lede + .label-lede { margin-top: .9rem; }
+.label-page-head .label-lede a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+.label-page-head .label-lede a:hover { color: var(--flare); }
 .label-page-head .label-button { margin-top: 1.75rem; }
 
 .release-detail {
