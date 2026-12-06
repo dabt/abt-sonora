@@ -30,7 +30,7 @@ A prévia local abre em http://127.0.0.1:4322/. O build estático sai em `dist/`
 
 ## Áudio do catálogo
 
-Enquanto nenhuma faixa tem os arquivos de reprodução, a seção Ouvir passa a se chamar "Estreias" e mostra o calendário de lançamentos, com uma parada por data sobre o espectro da logo (vertical no celular), seguido do botão "Quero ser avisado" (um e-mail com assunto pronto, definido em `NOTIFY_HREF` em `scripts/label.mjs`) e o endereço de contato por extenso, para quem não usa um app de e-mail. "Ouvir" sai do menu e do rodapé. Para incorporar uma faixa autorizada, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par na pasta `audio/` do artista. Por exemplo, `pacific-days.mp3` e `pacific-days.m4a` em `assets/artists/people-in-pictures/audio/`. As listas em `scripts/label.mjs` definem a ordem das faixas no site e na vitrola, que carrega áudio sob demanda.
+Enquanto nenhuma faixa tem os arquivos de reprodução, a seção Ouvir passa a se chamar "Estreias" e mostra o calendário de lançamentos, com uma parada por data sobre o espectro da logo (vertical no celular), seguido de uma linha dizendo que os discos chegam ao Spotify, à Apple Music e às outras plataformas. "Ouvir" sai do menu e do rodapé. Para incorporar uma faixa autorizada, prepare MP3 e AAC/M4A com o mesmo nome de base e coloque o par na pasta `audio/` do artista. Por exemplo, `pacific-days.mp3` e `pacific-days.m4a` em `assets/artists/people-in-pictures/audio/`. As listas em `scripts/label.mjs` definem a ordem das faixas no site e na vitrola, que carrega áudio sob demanda.
 
 ## SEO
 

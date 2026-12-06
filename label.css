@@ -354,9 +354,6 @@
 
 .premieres-notify { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(2.75rem, 5vw, 4rem); padding-top: 1.75rem; border-top: 1px solid var(--line); }
 .label-site .premieres-notify p:first-child { max-width: 40ch; font-size: 1.08rem; }
-.premieres-notify .listen-address { flex-basis: 100%; font-size: .95rem; color: color-mix(in srgb, var(--cream) 78%, transparent); }
-.listen-address a { text-decoration: underline; text-underline-offset: .2em; }
-.listen-address a:hover { color: var(--flare); }
 .label-site :is(.record-player, .record-mini) { color-scheme: dark; color: var(--sand); }
 .record-player[data-tone^='people-in-pictures'] { --record-aura: #687f80; --record-warm: #de985e; --record-backdrop: url('/assets/artists/people-in-pictures/pacific-days.webp'); }
 .record-player[data-tone^='east-of-monday'] { --record-aura: #0f3b41; --record-warm: #bc8329; --record-backdrop: url('/assets/artists/east-of-monday/before-monday-comes.webp'); }

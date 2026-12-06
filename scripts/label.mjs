@@ -2,9 +2,6 @@ import { readFile, stat } from 'node:fs/promises';
 import { escapeHtml } from './html.mjs';
 
 const root = new URL('../', import.meta.url);
-export const CONTACT = 'contato@abt.dev.br';
-// Sem serviço de newsletter, o aviso de lançamento é um e-mail com assunto pronto.
-export const NOTIFY_HREF = `mailto:${CONTACT}?subject=Quero%20ser%20avisado%20dos%20lan%C3%A7amentos`;
 export const pages = [
   { file: 'index.html', path: '/', name: 'Abt Sonora' },
   { file: 'lancamentos/index.html', path: '/lancamentos/', name: 'Lançamentos', type: 'CollectionPage' },
@@ -194,9 +191,7 @@ export async function renderLabel(html, tracks, base = root) {
       .replace('<!--label-player-->', () => `<div class="listen-empty" id="vitrola">
         ${premieres()}
         <div class="premieres-notify">
-          <p>Os quatro chegam ao Spotify, à Apple Music e às outras plataformas. Quer um lembrete no dia?</p>
-          <a class="label-button" href="${NOTIFY_HREF}">Quero ser avisado</a>
-          <p class="listen-address">Ou escreva para <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
+          <p>Os quatro chegam ao Spotify, à Apple Music e às outras plataformas.</p>
         </div>
       </div>`);
   }
