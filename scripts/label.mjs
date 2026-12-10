@@ -68,11 +68,12 @@ const shortMonth = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 
 const timeTag = iso => `<time datetime="${iso}">${longDate.format(asDate(iso))}</time>`;
 const recordName = kind => (kind === 'EP' ? 'EP' : 'Álbum');
 
-// Adesivo colado no plástico da capa, como nas lojas de disco. É decorativo: a data também está em texto na página.
-function sleeveSticker({ releaseDate }) {
+// Adesivo colado no plástico da capa, como nas lojas de disco: diz quando sai o disco completo (o single sai antes).
+// É decorativo: as datas também estão em texto na página.
+function sleeveSticker({ kind, releaseDate }) {
   const date = asDate(releaseDate);
   const month = shortMonth.format(date).replace('.', '');
-  return `<span class="sleeve-sticker" aria-hidden="true"><span>Estreia</span><b>${date.getUTCDate()} ${month}</b><span>${date.getUTCFullYear()}</span></span>`;
+  return `<span class="sleeve-sticker" aria-hidden="true"><span>${recordName(kind)}</span><b>${date.getUTCDate()} ${month}</b><span>${date.getUTCFullYear()}</span></span>`;
 }
 
 // Nas páginas do disco, as duas datas em ordem: primeiro o single, depois o disco completo.
@@ -111,7 +112,7 @@ export async function loadListening(base = root) {
   return tracks;
 }
 
-// Calendário de estreias da home: uma parada por data, com as capas do que sai em cada uma.
+// Calendário de lançamentos da home: uma parada por data, com as capas do que sai em cada uma.
 function premieres() {
   const entries = releases.flatMap(release => [
     {
@@ -187,11 +188,11 @@ export async function renderLabel(html, tracks, base = root) {
   if (!tracks.length) {
     return html
       .replace(/^.*<!--(?:player-resources|label-mini)-->\n/gm, '')
-      .replace('<h2 id="listen-title">Ouvir</h2>', '<h2 id="listen-title">Estreias</h2>')
+      .replace('<h2 id="listen-title">Ouvir</h2>', '<h2 id="listen-title">Próximos lançamentos</h2>')
       .replace('<!--label-player-->', () => `<div class="listen-empty" id="vitrola">
         ${premieres()}
         <div class="premieres-notify">
-          <p>Os quatro chegam ao Spotify, à Apple Music e às outras plataformas.</p>
+          <p>Todos chegam ao Spotify, à Apple Music e às outras plataformas de streaming nas datas acima.</p>
         </div>
       </div>`);
   }

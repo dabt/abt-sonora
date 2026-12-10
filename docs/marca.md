@@ -1,6 +1,6 @@
 # abt sonora — base da marca
 
-Registro da direção de 23/11/2026. A identidade em uso desde 24/11/2026 está descrita no [README](../README.md#identidade-e-imagens) e na [prancha local](../identidade.html).
+Registro da direção de 23/11/2026. A identidade em uso desde 24/11/2026 está descrita no [README](../README.md#identidade-e-imagens). A prancha local `identidade.html` saiu do repositório e está na tag `arquivo-site-anterior`.
 
 Direção aprovada em 23/11/2026. Este documento substitui o posicionamento comercial anterior. Histórico de alterações preservado no Git.
 
@@ -60,7 +60,7 @@ Refinamento solicitado em 23/11/2026: logo Sulco vermelha no rodapé, sem e-mail
 
 Cinco ilustrações geradas substituem os ícones de traço: nota musical, câmera, rolo de fita, sol e estrela, com recorte e textura de impressão dos anos 70. As imagens são decorativas e mantêm a transparência. Os ícones vetoriais anteriores permanecem arquivados.
 
-Cinco opções de botão estão em `botoes.html`, uma prancha local. A opção Capa de disco foi aplicada provisoriamente; não se presume uma escolha definitiva. Animações discretas respeitam movimento reduzido e não reproduzem áudio automaticamente.
+Cinco opções de botão ficavam em `botoes.html`, uma prancha local que hoje está na tag `arquivo-site-anterior`. A opção Capa de disco foi aplicada provisoriamente; não se presume uma escolha definitiva. Animações discretas respeitam movimento reduzido e não reproduzem áudio automaticamente.
 
 ## Rodapé e botão mantido
 

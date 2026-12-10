@@ -37,9 +37,11 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.doesNotMatch(html, /data-record-player|player\.js|<audio|escutas\//);
   assert.doesNotMatch(html, /<!--(?:label-player|label-mini|listen:)/);
   assert.doesNotMatch(html, /Quero ser avisado|listen-address|subject=/);
-  assert.match(html, /<div class="premieres-notify">\s*<p>Os quatro chegam ao Spotify, à Apple Music e às outras plataformas\.<\/p>\s*<\/div>/);
-  // Adesivo de estreia em cada capa, decorativo, com a data do disco.
-  assert.equal((html.match(/<span class="sleeve-sticker" aria-hidden="true"><span>Estreia<\/span><b>5 fev<\/b><span>2027<\/span><\/span>/g) || []).length, 2);
+  assert.match(html, /<div class="premieres-notify">\s*<p>Todos chegam ao Spotify, à Apple Music e às outras plataformas de streaming nas datas acima\.<\/p>\s*<\/div>/);
+  // Adesivo em cada capa, decorativo, com o formato e a data do disco completo.
+  assert.match(html, /<span class="sleeve-sticker" aria-hidden="true"><span>Álbum<\/span><b>5 fev<\/b><span>2027<\/span><\/span>/);
+  assert.match(html, /<span class="sleeve-sticker" aria-hidden="true"><span>EP<\/span><b>5 fev<\/b><span>2027<\/span><\/span>/);
+  assert.doesNotMatch(html, /<span>Estreia<\/span>/);
   // Calendário: duas paradas em ordem, com o que sai em cada data.
   const stops = [...html.matchAll(/<li class="premiere">[\s\S]*?<\/ul>/g)].map(([stop]) => stop);
   assert.equal(stops.length, 2);
@@ -50,7 +52,7 @@ test('sem áudio autorizado, a home mantém a seção Ouvir sem controles ou arq
   assert.match(html, /nothing-left-to-lose-single-192\.webp/);
   assert.doesNotMatch(html, /release-soon|em breve/i);
   assert.doesNotMatch(html, /label-listen-link|href="\/#listen"/);
-  assert.match(html, /<h2 id="listen-title">Estreias<\/h2>/);
+  assert.match(html, /<h2 id="listen-title">Próximos lançamentos<\/h2>/);
   assert.match(html, /Álbum · 10 faixas/);
   assert.match(html, /EP · 5 faixas/);
   assert.doesNotMatch(html, /<!--count:/);

@@ -381,6 +381,8 @@
 .label-page-head .label-lede a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
 .label-page-head .label-lede a:hover { color: var(--flare); }
 .label-page-head .label-button { margin-top: 1.75rem; }
+.label-page-head .label-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.75rem; }
+.label-page-head .label-actions .label-button { margin-top: 0; }
 
 .release-detail {
   --focus: var(--world-pop);
