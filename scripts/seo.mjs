@@ -10,6 +10,14 @@ const shareImage = {
   height: 780,
 };
 const seoBlock = /\n[ \t]*<!--seo-->[\s\S]*?<!--\/seo-->/;
+// Analytics só na publicação indexável (produção): prévias e o servidor local não entram na contagem.
+export const ANALYTICS_TAG = '<script defer src="https://core-in.abt.dev.br/tracker/abt.js" crossorigin="anonymous" referrerpolicy="no-referrer" data-site="yvqgdboc13iuz5yrbxya" data-endpoint="https://core-in.abt.dev.br/v1/collect"></script>';
+const analyticsMarker = /^([ \t]*)<!--analytics-->\n/m;
+
+function applyAnalytics(html, index) {
+  if (!analyticsMarker.test(html)) throw new Error('Toda página precisa do marcador <!--analytics--> no <head>.');
+  return html.replace(analyticsMarker, (_, indent) => index ? `${indent}${ANALYTICS_TAG}\n` : '');
+}
 
 export function seoSettings(env) {
   const fallbackOrigin = env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : defaultOrigin;
@@ -90,6 +98,7 @@ function structuredData(origin, page, image) {
 }
 
 export function applySeo(html, { origin = '', index = false, page } = {}) {
+  html = applyAnalytics(html, index);
   if (!page || !origin) return html.replace(seoBlock, '');
 
   // These values already use HTML escaping in both static and generated page heads.

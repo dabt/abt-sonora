@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { loadListening, renderLabel, slugify } from './label.mjs';
-import { applySeo, seoSettings } from './seo.mjs';
+import { loadListening, pages, renderLabel, slugify } from './label.mjs';
+import { ANALYTICS_TAG, applySeo, seoSettings } from './seo.mjs';
 const root = new URL('../', import.meta.url);
 
 test('metadados funcionam com e sem domínio e preservam noindex até lançamento', async () => {
@@ -116,7 +116,7 @@ test('configuração preserva prévias protegidas e usa a origem canônica de pr
 
 test('compartilhamento escapa título e imagem e monta a trilha de navegação', () => {
   const title = 'Som &quot;cru&quot; &lt;/script&gt; | Abt Sonora';
-  const html = `<html><head><title>${title}</title>\n<meta name="description" content="Teste">\n  <!--seo-->\n  <!--/seo--></head></html>`;
+  const html = `<html><head><title>${title}</title>\n<meta name="description" content="Teste">\n  <!--analytics-->\n  <!--seo-->\n  <!--/seo--></head></html>`;
   const path = '/artistas/teste/';
   const origin = 'https://sonora.example.com';
   const breadcrumbs = [{ name: 'Início', path: '/' }, { name: 'Som "cru" </script>', path }];
@@ -130,4 +130,20 @@ test('compartilhamento escapa título e imagem e monta a trilha de navegação',
   assert.doesNotMatch(json, /<\/script>/);
   const trail = JSON.parse(json)['@graph'].find(item => item['@type'] === 'BreadcrumbList');
   assert.deepEqual(trail.itemListElement.map(({ name, item }) => [name, item]), breadcrumbs.map(entry => [entry.name, origin + entry.path]));
+});
+
+test('analytics entra em todas as páginas só na publicação indexável', async () => {
+  const origin = 'https://sonora.example.com';
+  for (const page of pages) {
+    const html = await readFile(new URL(page.file, root), 'utf8');
+    assert.equal((html.match(/^[ \t]*<!--analytics-->$/gm) || []).length, 1, `${page.file} precisa de um marcador <!--analytics-->`);
+    assert.doesNotMatch(html, /core-in\.abt\.dev\.br/, `${page.file} não deve trazer a tag fixa`);
+    const seoPage = page.path ? { path: page.path, name: page.name } : undefined;
+    const production = applySeo(html, { origin, index: true, page: seoPage });
+    assert.equal(production.split(ANALYTICS_TAG).length - 1, 1, `${page.file} em produção`);
+    for (const preview of [applySeo(html), applySeo(html, { origin, index: false, page: seoPage })]) {
+      assert.doesNotMatch(preview, /core-in\.abt\.dev\.br|<!--analytics-->/, `${page.file} fora de produção`);
+    }
+  }
+  assert.throws(() => applySeo('<html><head></head></html>'), /<!--analytics-->/);
 });

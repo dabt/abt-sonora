@@ -38,6 +38,10 @@ Enquanto nenhuma faixa tem os arquivos de reprodução, a seção Ouvir passa a 
 
 Prévias e builds locais padrão usam `noindex` e omitem o sitemap. A página 404 fica fora do sitemap. Para validar o build indexável, execute `SITE_URL=https://sonora.abt.dev.br INDEXAR=1 npm run build`.
 
+## Analytics
+
+O tracker da Abt (`https://core-in.abt.dev.br/tracker/abt.js`, site `yvqgdboc13iuz5yrbxya`) fica em `ANALYTICS_TAG`, em `scripts/seo.mjs`. Cada página tem um marcador `<!--analytics-->` no `<head>`: o build troca o marcador pela tag só quando a indexação está liberada (produção) e o apaga nas prévias da Vercel, nos builds locais e no `npm run dev`, para essas visitas não entrarem na contagem. Uma página nova precisa do marcador, ou o build falha. O script não tem `integrity` (SRI) porque o arquivo não é versionado e pode mudar sem aviso.
+
 ## Imagens do site
 
 A imagem do hero foi criada com ImageGen e mostra o detalhe de um disco de vinil com luz âmbar, rótulo vermelho e fundo verde-petróleo. As versões responsivas estão em `assets/identidade/vinil-poster*.webp`.
